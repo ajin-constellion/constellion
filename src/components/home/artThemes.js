@@ -1,0 +1,38 @@
+export const artThemes = {
+  violet: {
+    surface: 'bg-[#faf8ff]',
+    eyebrow: 'text-ink/45',
+    title: 'text-ink',
+    body: 'text-ink/60',
+    art: 'linear-gradient(160deg, #f5f0ff 0%, #e9e0ff 46%, #f8f3ff 100%)',
+    orb: 'radial-gradient(circle at 38% 32%, #ffffff 0%, #ede9fe 12%, #c4b5fd 34%, #a78bfa 58%, #8b5cf6 82%, #7c3aed 100%)',
+    glow: 'radial-gradient(ellipse at 50% 62%, rgba(139, 92, 246, 0.18), transparent 62%)',
+  },
+  cyan: {
+    surface: 'bg-[#f3f9ff]',
+    eyebrow: 'text-ink/45',
+    title: 'text-ink',
+    body: 'text-ink/60',
+    art: 'linear-gradient(165deg, #f2f8ff 0%, #dbeafe 52%, #eefbfd 100%)',
+    orb: 'radial-gradient(ellipse at 50% 58%, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.16) 45%, transparent 70%)',
+    glow: 'radial-gradient(ellipse at 50% 58%, rgba(56, 189, 248, 0.16), transparent 62%)',
+  },
+  amber: {
+    surface: 'bg-[#fffaf4]',
+    eyebrow: 'text-ink/45',
+    title: 'text-ink',
+    body: 'text-ink/60',
+    art: 'linear-gradient(160deg, #fff8ef 0%, #ffe9d2 55%, #fff6ec 100%)',
+    orb: 'radial-gradient(circle at 50% 54%, rgba(253, 186, 116, 0.55), rgba(251, 146, 60, 0.3) 42%, transparent 70%)',
+    glow: 'radial-gradient(ellipse at 50% 55%, rgba(251, 191, 36, 0.18), transparent 62%)',
+  },
+  iris: {
+    surface: 'bg-[#f6f7ff]',
+    eyebrow: 'text-ink/45',
+    title: 'text-ink',
+    body: 'text-ink/60',
+    art: 'linear-gradient(160deg, #f4f6ff 0%, #e0e7ff 52%, #f8f9ff 100%)',
+    orb: 'radial-gradient(circle at 32% 28%, rgba(129, 140, 248, 0.55), transparent 52%), radial-gradient(circle at 72% 74%, rgba(139, 92, 246, 0.42), transparent 55%)',
+    glow: 'radial-gradient(ellipse at 50% 58%, rgba(99, 102, 241, 0.16), transparent 65%)',
+  },
+}

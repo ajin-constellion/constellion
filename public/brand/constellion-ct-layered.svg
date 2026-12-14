@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Constellion CT layered mark</title>
+  <desc id="desc">A soft pastel, layered paper-cut interpretation of the Constellion CT monogram.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDF4EF" />
+      <stop offset="0.38" stop-color="#F7ECFA" />
+      <stop offset="0.7" stop-color="#EAF2FC" />
+      <stop offset="1" stop-color="#FDF5EE" />
+    </linearGradient>
+
+    <linearGradient id="archPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3B9D6" />
+      <stop offset="0.5" stop-color="#E3B8EF" />
+      <stop offset="1" stop-color="#F6D2BE" />
+    </linearGradient>
+    <linearGradient id="archBlue" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BCE0F5" />
+      <stop offset="0.55" stop-color="#CFC0F2" />
+      <stop offset="1" stop-color="#F7D6C2" />
+    </linearGradient>
+    <linearGradient id="archLav" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DFC3F4" />
+      <stop offset="1" stop-color="#C5E4F4" />
+    </linearGradient>
+
+    <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6CDB6" />
+      <stop offset="0.34" stop-color="#F2B9D8" />
+      <stop offset="0.68" stop-color="#D9BEF3" />
+      <stop offset="1" stop-color="#BCE2F5" />
+    </linearGradient>
+    <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAD4DF" />
+      <stop offset="0.4" stop-color="#E7B8F0" />
+      <stop offset="0.74" stop-color="#C9CFF8" />
+      <stop offset="1" stop-color="#BDE7F2" />
+    </linearGradient>
+    <linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFC8F1" />
+      <stop offset="0.4" stop-color="#CDCCF8" />
+      <stop offset="0.76" stop-color="#B6DFF6" />
+      <stop offset="1" stop-color="#C4EFE2" />
+    </linearGradient>
+    <linearGradient id="lg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D0BDF4" />
+      <stop offset="0.42" stop-color="#B7CBF8" />
+      <stop offset="0.78" stop-color="#A5DFF0" />
+      <stop offset="1" stop-color="#C7F0E2" />
+    </linearGradient>
+    <linearGradient id="lg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BCD0F8" />
+      <stop offset="0.46" stop-color="#A5DDF1" />
+      <stop offset="0.82" stop-color="#C2EFE7" />
+      <stop offset="1" stop-color="#E0F5E6" />
+    </linearGradient>
+    <linearGradient id="lg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ADBEF6" />
+      <stop offset="0.5" stop-color="#9FD2F2" />
+      <stop offset="1" stop-color="#CBEDEF" />
+    </linearGradient>
+    <linearGradient id="lg7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E3F2FD" />
+      <stop offset="0.5" stop-color="#D5F4FA" />
+      <stop offset="1" stop-color="#F5FFF9" />
+    </linearGradient>
+    <linearGradient id="lgCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C6B4F1" />
+      <stop offset="0.46" stop-color="#A9C6F4" />
+      <stop offset="1" stop-color="#A9E0EF" />
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.45" stop-color="#F2FBFF" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#D8EEFA" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="bgBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30" />
+    </filter>
+
+    <filter id="lift" x="-45%" y="-45%" width="190%" height="210%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.1" flood-color="#6C5A87" flood-opacity="0.34" />
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+
+    <!-- Constellion CT monogram, drawn once and reused for every layer -->
+    <g id="ct-mark">
+      <path d="M124 36 A62 62 0 1 0 124 124 L108 108 A40 40 0 1 1 108 52 Z" />
+      <rect x="78" y="18" width="98" height="26" />
+      <rect x="150" y="18" width="26" height="124" />
+    </g>
+
+    <style>
+      .drift {
+        animation: driftA 10s ease-in-out infinite;
+        will-change: transform;
+      }
+      .drift-b {
+        animation-name: driftB;
+      }
+      @keyframes driftA {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          transform: translate3d(3px, -6px, 0);
+        }
+      }
+      @keyframes driftB {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          transform: translate3d(-3px, -5px, 0);
+        }
+      }
+      .core {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: corePulse 6s ease-in-out infinite;
+      }
+      @keyframes corePulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.92;
+        }
+        50% {
+          transform: scale(1.22);
+          opacity: 0.68;
+        }
+      }
+      .arches {
+        animation: archDrift 30s ease-in-out infinite;
+      }
+      @keyframes archDrift {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(0, -8px, 0) scale(1.012);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .drift,
+        .core,
+        .arches {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Pastel field -->
+  <rect width="1200" height="600" fill="url(#bg)" />
+
+  <!-- Large soft arches, echoing the reference composition -->
+  <g class="arches" filter="url(#bgBlur)" opacity="0.72">
+    <circle cx="90" cy="300" r="465" fill="none" stroke="url(#archPink)" stroke-width="165" />
+    <circle cx="1235" cy="255" r="405" fill="none" stroke="url(#archBlue)" stroke-width="165" />
+    <circle cx="610" cy="310" r="705" fill="none" stroke="url(#archLav)" stroke-width="80" opacity="0.75" />
+  </g>
+
+  <!-- Lift the artwork off the background -->
+  <ellipse cx="600" cy="535" rx="320" ry="48" fill="#BBA6CE" opacity="0.2" filter="url(#softGlow)" />
+  <circle cx="600" cy="280" r="330" fill="url(#coreGlow)" opacity="0.4" />
+
+  <!-- Nested CT layers, each a smaller pastel cut-out -->
+  <g stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="0.55">
+    <g class="drift" style="animation-duration: 14s; animation-delay: -3s">
+      <g transform="translate(600 260) scale(6.6) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg1)" /></g>
+      </g>
+    </g>
+    <g class="drift drift-b" style="animation-duration: 13s; animation-delay: -7s">
+      <g transform="translate(600 285) scale(5.6) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg2)" /></g>
+      </g>
+    </g>
+    <g class="drift" style="animation-duration: 12s; animation-delay: -1s">
+      <g transform="translate(600 305) scale(4.75) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg3)" /></g>
+      </g>
+    </g>
+    <g class="drift drift-b" style="animation-duration: 11s; animation-delay: -5s">
+      <g transform="translate(600 322) scale(4) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg4)" /></g>
+      </g>
+    </g>
+    <g class="drift" style="animation-duration: 10s; animation-delay: -8s">
+      <g transform="translate(600 338) scale(3.35) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg5)" /></g>
+      </g>
+    </g>
+    <g class="drift drift-b" style="animation-duration: 9s; animation-delay: -2s">
+      <g transform="translate(600 352) scale(2.78) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg4)" /></g>
+      </g>
+    </g>
+    <g class="drift" style="animation-duration: 8.5s; animation-delay: -6s">
+      <g transform="translate(600 365) scale(2.28) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg3)" /></g>
+      </g>
+    </g>
+    <g class="drift drift-b" style="animation-duration: 8s; animation-delay: -4s">
+      <g transform="translate(600 376) scale(1.85) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lg7)" /></g>
+      </g>
+    </g>
+    <g class="drift" style="animation-duration: 7.5s; animation-delay: -9s">
+      <g transform="translate(600 386) scale(1.47) translate(-97 -80)">
+        <g filter="url(#lift)"><use href="#ct-mark" fill="url(#lgCore)" /></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bright core -->
+  <g class="core">
+    <circle cx="600" cy="386" r="11" fill="#FFFFFF" filter="url(#softGlow)" opacity="0.85" />
+    <circle cx="600" cy="386" r="7" fill="#FFFFFF" />
+  </g>
+</svg>

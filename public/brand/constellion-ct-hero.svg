@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Constellion CT monogram</title>
+  <desc id="desc">A minimal outline of the Constellion CT monogram.</desc>
+
+  <defs>
+    <g id="ct-mark">
+      <path d="M124 36 A62 62 0 1 0 124 124 L108 108 A40 40 0 1 1 108 52 Z" />
+      <rect x="78" y="18" width="98" height="26" />
+      <rect x="150" y="18" width="26" height="124" />
+    </g>
+  </defs>
+
+  <use
+    href="#ct-mark"
+    transform="translate(600 300) scale(3) translate(-97 -80)"
+    fill="none"
+    stroke="#6d28d9"
+    stroke-opacity="0.34"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>
