@@ -154,10 +154,7 @@ export default function Hero() {
 
       <div className="shell relative z-10 flex flex-1 flex-col justify-center pb-10 pt-32 md:pt-36">
         <div className="mx-auto w-full max-w-5xl">
-          <p className="flex items-center gap-3 text-dusk">
-            <span aria-hidden="true" className="h-px w-7 bg-black/15" />
-            <span className="eyebrow">Enabling Enterprise Digital Transformation</span>
-          </p>
+          <p className="text-ink">Enabling Enterprise Digital Transformation</p>
           <h1 className="mt-6 text-left font-display text-[clamp(3.15rem,8.8vw,8.4rem)] font-medium leading-[0.9] tracking-[-0.05em] text-ink">
             <span className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
               <span className="block">Engineering</span>
