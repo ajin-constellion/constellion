@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static assets deploy target (Cloudflare dashboard build).
+  // The SPA fallback lives here because Workers normalises /index.html to /,
+  // which makes a `/* /index.html 200` rule in public/_redirects loop.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "constellion",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
