@@ -125,7 +125,7 @@ export default function Nav() {
             <a
               href="#top"
               onClick={closeAll}
-              className="text-[13px] text-ink/60 transition-colors hover:text-ink"
+              className="text-[13px] text-ink/70 transition-colors hover:text-ink"
             >
               Home
             </a>
@@ -141,7 +141,7 @@ export default function Nav() {
                     className={`inline-flex items-center gap-1.5 py-2 text-[13px] transition-colors ${
                       megaOpen || active === item.href
                         ? 'text-ink'
-                        : 'text-ink/60 hover:text-ink'
+                        : 'text-ink/70 hover:text-ink'
                     }`}
                   >
                     {item.label}
@@ -161,7 +161,7 @@ export default function Nav() {
                   className={`relative py-2 text-[13px] transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-px after:bg-signal after:transition-[width] after:duration-300 ${
                     active === item.href
                       ? 'text-ink after:w-full'
-                      : 'text-ink/60 after:w-0 hover:text-ink hover:after:w-full'
+                      : 'text-ink/70 after:w-0 hover:text-ink hover:after:w-full'
                   }`}
                 >
                   {item.label}
