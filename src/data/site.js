@@ -1,334 +1,325 @@
 export const site = {
-  name: 'Constellion',
-  legalName: 'Constellion Technologies Private Limited',
-  tagline: 'Engineering the Future.',
-  url: 'https://www.constellion.com',
-  email: 'hello@constellion.com',
-  careersEmail: 'careers@constellion.com',
-  partnershipsEmail: 'partnerships@constellion.com',
-  linkedin: 'https://www.linkedin.com/company/constellion-technologies',
-  x: 'https://x.com/constellion',
+  "name": "Constellion",
+  "legalName": "Constellion Technologies Private Limited",
+  "tagline": "Engineering the Future.",
+  "url": "https://www.constellion.com",
+  "email": "hello@constellion.com",
+  "salesEmail": "newbusiness@constellion.com",
+  "careersEmail": "careers@constellion.com",
+  "internshipsEmail": "internships@constellion.com",
+  "partnershipsEmail": "partnerships@constellion.com",
+  "linkedin": "https://www.linkedin.com/company/constellion-technologies",
+  "x": "https://x.com/constellion",
+  "phone": "+91 80 4718 2200"
 }
 
 export const navItems = [
-  { label: 'Who We Are', href: '#about' },
-  { label: 'What We Do', href: '#capabilities', mega: true },
-  { label: 'Case Studies', href: '#work' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Careers', href: '#careers' },
+  {
+    "label": "About us",
+    "href": "/about"
+  },
+  {
+    "label": "What we do",
+    "href": "/what-we-do",
+    "mega": true
+  },
+  {
+    "label": "Why choose us",
+    "href": "/why-choose-us"
+  },
+  {
+    "label": "Sectors",
+    "href": "/sectors-we-serve"
+  },
+  {
+    "label": "Case studies",
+    "href": "/case-studies"
+  },
+  {
+    "label": "Insights",
+    "href": "/insights"
+  }
 ]
 
-export const verticals = [
+export const stats = [
   {
-    id: 'software',
-    icon: 'software',
-    number: '01',
-    name: 'Software Engineering',
-    short: 'Product engineering, platform modernisation and mission-critical applications — built by teams who care about the craft.',
-    capabilities: [
-      'Product engineering',
-      'Platform modernisation',
-      'Web & mobile',
-      'API & integration',
-      'Quality engineering',
-    ],
+    "value": "09",
+    "label": "Business verticals",
+    "note": "One integrated partner"
   },
   {
-    id: 'ai',
-    icon: 'ai',
-    number: '02',
-    name: 'Artificial Intelligence',
-    short: 'Applied AI, generative systems and decision intelligence that move from promising pilot to production impact.',
-    capabilities: [
-      'Generative AI',
-      'ML engineering',
-      'Decision intelligence',
-      'Computer vision',
-      'AI governance',
-    ],
+    "value": "10",
+    "label": "Sectors served",
+    "note": "Regulated and industrial"
   },
   {
-    id: 'cloud',
-    icon: 'cloud',
-    number: '03',
-    name: 'Cloud & Infrastructure',
-    short: 'Cloud-native foundations, platform engineering and resilient operations designed for enterprise scale.',
-    capabilities: [
-      'Cloud migration',
-      'Platform engineering',
-      'SRE & DevOps',
-      'FinOps',
-      'Edge infrastructure',
-    ],
+    "value": "03",
+    "label": "Delivery hubs",
+    "note": "India and Southeast Asia"
   },
   {
-    id: 'data',
-    icon: 'data',
-    number: '04',
-    name: 'Data & Analytics',
-    short: 'Modern data platforms, real-time pipelines and analytics that turn enterprise data into decisive advantage.',
-    capabilities: [
-      'Data platforms',
-      'Real-time pipelines',
-      'Analytics & BI',
-      'Data governance',
-      'MLOps',
-    ],
-  },
-  {
-    id: 'cyber',
-    icon: 'cyber',
-    number: '05',
-    name: 'Cybersecurity & Trust',
-    short: 'Security engineered into every layer — from architecture and identity to detection and response.',
-    capabilities: [
-      'Zero trust',
-      'Cloud security',
-      'Application security',
-      'Managed detection',
-      'Compliance',
-    ],
-  },
-  {
-    id: 'advanced-engineering',
-    icon: 'engineering',
-    number: '06',
-    name: 'Advanced Engineering',
-    short: 'Embedded systems, digital twins and simulation for the connected physical world and Industry 4.0.',
-    capabilities: [
-      'Embedded systems',
-      'IoT platforms',
-      'Digital twins',
-      'Simulation',
-      'Industry 4.0',
-    ],
-  },
-  {
-    id: 'platforms',
-    icon: 'platforms',
-    number: '07',
-    name: 'Enterprise Platforms',
-    short: 'Transform the core and reimagine the experience across ERP, CRM and enterprise service platforms.',
-    capabilities: [
-      'Enterprise platforms',
-      'SAP & Salesforce',
-      'ServiceNow',
-      'Integration',
-      'Managed services',
-    ],
-  },
-  {
-    id: 'automation',
-    icon: 'automation',
-    number: '08',
-    name: 'Intelligent Automation',
-    short: 'Automate the work, amplify the people and compound operational efficiency across the enterprise.',
-    capabilities: [
-      'Process mining',
-      'Robotic automation',
-      'Agentic workflows',
-      'Orchestration',
-      'Ops analytics',
-    ],
-  },
-  {
-    id: 'distribution',
-    icon: 'distribution',
-    number: '09',
-    name: 'Technology Distribution',
-    short: 'Bring world-class technology to new markets with distribution, enablement and partner ecosystems.',
-    capabilities: [
-      'Market entry',
-      'Channel enablement',
-      'Partner ecosystems',
-      'Technical pre-sales',
-      'Lifecycle support',
-    ],
-  },
-]
-
-export const industries = [
-  {
-    name: 'Manufacturing & Industrial',
-    focus:
-      'Digital manufacturing, industrial software, IIoT, automation, machine vision and predictive maintenance.',
-  },
-  {
-    name: 'Banking & Financial Services',
-    focus: 'Fintech platforms, secure applications, data intelligence, AI and resilient cloud.',
-  },
-  {
-    name: 'Healthcare & Life Sciences',
-    focus: 'Healthcare software, secure data, AI-enabled workflows and connected systems.',
-  },
-  {
-    name: 'Retail & E-commerce',
-    focus:
-      'Commerce platforms, customer experience, analytics, integration and intelligent operations.',
-  },
-  {
-    name: 'Construction & Real Estate',
-    focus: 'Property technology, project platforms, digital workflows, IoT and data.',
-  },
-  {
-    name: 'Logistics & Transportation',
-    focus: 'Supply chain platforms, fleet technology, tracking, optimization and analytics.',
-  },
-  {
-    name: 'Energy & Utilities',
-    focus: 'Asset monitoring, connected infrastructure, data platforms and operational intelligence.',
-  },
-  {
-    name: 'Travel & Hospitality',
-    focus: 'Booking and customer platforms, operations technology, data and personalization.',
-  },
-  {
-    name: 'Education',
-    focus: 'Learning platforms, digital services, analytics and AI-enabled experiences.',
-  },
-  {
-    name: 'Government & Public Services',
-    focus: 'Digital public services, enterprise platforms, integration, security and data.',
-  },
+    "value": "01",
+    "label": "Accountable team",
+    "note": "From strategy to operations"
+  }
 ]
 
 export const approach = [
   {
-    number: '01',
-    title: 'Discover',
-    body: 'Align on ambition. We map the value at stake, audit the estate and define a measurable path forward.',
+    "number": "01",
+    "title": "Discover",
+    "lead": "Align on ambition.",
+    "body": "We map the value at stake, audit the estate and define a measurable path forward. Discovery ends with a shared problem statement, a sequenced plan and the measures that will tell us whether it worked.",
+    "activities": [
+      "Value and opportunity mapping",
+      "Architecture and data audit",
+      "Constraint and risk assessment",
+      "Success measures and governance"
+    ]
   },
   {
-    number: '02',
-    title: 'Architect',
-    body: 'Design the target state. Reference architectures, experience blueprints and delivery plans built to scale.',
+    "number": "02",
+    "title": "Architect",
+    "lead": "Design the target state.",
+    "body": "Reference architectures, experience blueprints and delivery plans built to scale. We design for the operating model as deliberately as the technology, so the organisation can run what we build.",
+    "activities": [
+      "Target architecture",
+      "Experience and service blueprints",
+      "Data and security design",
+      "Delivery and funding plan"
+    ]
   },
   {
-    number: '03',
-    title: 'Build',
-    body: 'Engineer in tight iterations. Cross-functional pods ship working software, models and systems — quality embedded.',
+    "number": "03",
+    "title": "Build",
+    "lead": "Engineer in tight iterations.",
+    "body": "Cross-functional pods ship working software, models and systems — with quality, security and observability embedded. Progress is demonstrated in working increments, not status decks.",
+    "activities": [
+      "Product and platform engineering",
+      "AI and data delivery",
+      "Automated quality and security",
+      "Change and adoption support"
+    ]
   },
   {
-    number: '04',
-    title: 'Scale',
-    body: 'Operate and evolve. Managed services, observability and continuous improvement keep you ahead.',
-  },
+    "number": "04",
+    "title": "Scale",
+    "lead": "Operate and evolve.",
+    "body": "Managed services, observability and continuous improvement keep you ahead. We transfer capability deliberately, so your teams own the outcome long after the programme ends.",
+    "activities": [
+      "Managed operations",
+      "Reliability and cost optimisation",
+      "Capability transfer",
+      "Continuous improvement"
+    ]
+  }
 ]
 
-export const caseStudies = [
+export const principles = [
   {
-    id: 'digital-twin',
-    industry: 'Manufacturing',
-    tags: ['Advanced Engineering', 'Digital Twin'],
-    metric: '42%',
-    metricLabel: 'faster commissioning',
-    title: 'A digital twin that cut commissioning time by 42%',
-    summary:
-      'We built a real-time digital twin of a multi-line production facility, unifying OT and IT data so engineers could simulate changes before touching the plant.',
+    "icon": "target",
+    "title": "Outcome over output",
+    "body": "We measure ourselves by the change our work creates, not the volume of work produced. If a simpler path reaches the outcome sooner, we take it."
   },
   {
-    id: 'data-platform',
-    industry: 'Financial services',
-    tags: ['Data & Analytics', 'Cloud'],
-    metric: '4 hrs',
-    metricLabel: 'reporting cycle, down from 14 days',
-    title: 'From 14 days to 4 hours: a unified data platform',
-    summary:
-      'A governed lakehouse and near-real-time pipelines gave eleven business units one trusted view — and self-serve analytics for the first time.',
+    "icon": "terminal",
+    "title": "Craft is non-negotiable",
+    "body": "Architecture, code, data and design are treated as crafts. Quality is designed in, because systems that are cheap to change are the only ones that last."
   },
   {
-    id: 'ai-care',
-    industry: 'Healthcare',
-    tags: ['Artificial Intelligence', 'Experience'],
-    metric: '65%',
-    metricLabel: 'of routine queries resolved',
-    title: 'An AI care assistant that gives clinicians time back',
-    summary:
-      'A secure assistant integrated with scheduling and knowledge systems now resolves routine patient queries, with human escalation and full audit trails.',
+    "icon": "users",
+    "title": "Capability stays with you",
+    "body": "We work as an extension of your teams, share context openly and transfer knowledge deliberately. A successful engagement leaves you less dependent on us."
   },
+  {
+    "icon": "shield",
+    "title": "Trust is engineered",
+    "body": "Security, privacy, resilience and responsible AI are design constraints from the first sprint. We would rather slow a decision than quietly accept a risk."
+  },
+  {
+    "icon": "lightbulb",
+    "title": "Curiosity with discipline",
+    "body": "We explore emerging technology seriously, but we do not chase novelty. New tools earn their place by solving a real problem better than the alternative."
+  },
+  {
+    "icon": "globe",
+    "title": "One standard, everywhere",
+    "body": "Whether a team sits in Bengaluru, Mumbai or Singapore, clients get the same architecture standards, assurance practice and delivery expectations."
+  }
 ]
 
-export const insights = [
+export const reasons = [
   {
-    id: 'ai-operating-model',
-    category: 'AI & Data',
-    title: 'The enterprise AI operating model',
-    excerpt:
-      'Why the next wave of AI value depends less on models — and more on how work, data and accountability are designed.',
-    date: '2026-11-18',
-    dateLabel: '18 Nov 2026',
-    readTime: '8 min read',
-    author: 'Constellion Research',
-    tone: 'violet',
+    "icon": "layers",
+    "title": "One integrated partner",
+    "body": "Nine verticals working as one team. Strategy, engineering, data, AI, security and distribution are not separate vendors to coordinate — they are one accountable group.",
+    "proof": "Fewer handoffs, faster decisions"
   },
   {
-    id: 'digital-twins',
-    category: 'Advanced Engineering',
-    title: 'Digital twins: from pilot to production',
-    excerpt:
-      'What separates industrial digital twin programmes that scale from those that stall after the demo.',
-    date: '2026-10-29',
-    dateLabel: '29 Oct 2026',
-    readTime: '6 min read',
-    author: 'Advanced Engineering Practice',
-    tone: 'cyan',
+    "icon": "target",
+    "title": "Outcome-led from day one",
+    "body": "Every engagement starts with the business measure it must move. We sequence work around value, not around a technology agenda or a fixed statement of work.",
+    "proof": "Benefits tracked from week one"
   },
   {
-    id: 'zero-trust',
-    category: 'Cybersecurity',
-    title: 'Zero trust for a multi-cloud estate',
-    excerpt:
-      'A practical reference architecture for identity-first security across hybrid and multi-cloud environments.',
-    date: '2026-10-07',
-    dateLabel: '07 Oct 2026',
-    readTime: '7 min read',
-    author: 'Cyber & Trust Practice',
-    tone: 'amber',
+    "icon": "terminal",
+    "title": "Engineering depth, not slideware",
+    "body": "The people who design your architecture are the people who build and operate it. Our pods ship production systems, with quality and reliability treated as constraints.",
+    "proof": "Working software over status decks"
   },
+  {
+    "icon": "shield",
+    "title": "Security and governance by design",
+    "body": "Identity, privacy, resilience and AI oversight are designed into the architecture from the first sprint — not retrofitted before an audit.",
+    "proof": "Controls mapped to recognised frameworks"
+  },
+  {
+    "icon": "users",
+    "title": "Built to transfer capability",
+    "body": "We work as an embedded extension of your teams, with paired delivery and deliberate knowledge transfer. The goal is to leave you more capable than we found you.",
+    "proof": "Client teams own delivery at exit"
+  },
+  {
+    "icon": "globe",
+    "title": "Local presence, global standards",
+    "body": "Delivery hubs in India and Southeast Asia, working to the architecture, assurance and operating standards our enterprise clients expect across regions.",
+    "proof": "Follow-the-sun collaboration"
+  }
 ]
 
-export const roles = [
+export const offices = [
   {
-    title: 'Senior AI Engineer',
-    location: 'Bengaluru · Hybrid',
-    type: 'Full-time',
+    "city": "Bengaluru",
+    "role": "Headquarters & Advanced Engineering Lab",
+    "address": "Level 9, Constellation House, Outer Ring Road, Bengaluru 560103, India"
   },
   {
-    title: 'Cloud Platform Architect',
-    location: 'Remote · India',
-    type: 'Full-time',
+    "city": "Mumbai",
+    "role": "Client & Partnerships Office",
+    "address": "Unit 4, Peninsula Business Park, Lower Parel, Mumbai 400013, India"
   },
   {
-    title: 'Embedded Systems Engineer',
-    location: 'Bengaluru · On-site',
-    type: 'Full-time',
-  },
-  {
-    title: 'Enterprise Account Lead',
-    location: 'Mumbai · Hybrid',
-    type: 'Full-time',
-  },
+    "city": "Singapore",
+    "role": "APAC Delivery Hub",
+    "address": "12 Marina Boulevard, Tower 3, Singapore 018982"
+  }
 ]
 
-export const faqs = [
+export const about = {
+  "eyebrow": "Who we are",
+  "title": "An enterprise technology company built for the whole problem.",
+  "lede": "Constellion brings strategy, engineering, data, AI, security and advanced engineering into one accountable team — so enterprises can change at the pace their markets demand.",
+  "paragraphs": [
+    "We founded Constellion on a simple observation: the hardest enterprise problems do not respect organisational boundaries. A transformation stalls because the architecture, the data and the operating model were planned by different people with different incentives.",
+    "Our answer is an integrated company. Nine verticals share one delivery culture, one architecture community and one standard of engineering. A programme can begin with a strategy question, move into platform engineering, add an AI capability and finish with managed operations — without changing partners or losing context.",
+    "We work across regulated and industrial sectors where change is difficult and the stakes are real. Our teams are deliberately small, senior and embedded, with a bias toward working systems over elaborate decks."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2018"
+    },
+    {
+      "label": "Headquarters",
+      "value": "Bengaluru, India"
+    },
+    {
+      "label": "Delivery hubs",
+      "value": "Bengaluru · Mumbai · Singapore"
+    },
+    {
+      "label": "Verticals",
+      "value": "Nine, integrated"
+    }
+  ]
+}
+
+export const crossProgrammes = [
   {
-    q: 'What does Constellion Technologies do?',
-    a: 'Constellion is an enterprise technology and advanced engineering company. Across nine business verticals — including software engineering, AI, cloud, data, cybersecurity, advanced engineering and technology distribution — we design, build and operate the systems enterprises run on.',
+    "title": "AI-ready data platform",
+    "body": "A governed lakehouse, retrieval foundations and the first production use cases — delivered as one programme.",
+    "verticals": [
+      "AI Transformation",
+      "Data Engineering & Intelligence",
+      "Cloud & Platform Engineering"
+    ],
+    "href": "/contact/sales-project-enquiries"
   },
   {
-    q: 'How do engagements typically start?',
-    a: 'Most engagements begin with a focused discovery: a short, structured assessment of your ambition, architecture and constraints. From there we agree a measurable scope and mobilise a small cross-functional pod, scaling as value is proven.',
+    "title": "Modernise the core",
+    "body": "Decompose a legacy platform into product-aligned services, with security and operations designed in.",
+    "verticals": [
+      "Digital Transformation",
+      "Software & Product Engineering",
+      "Cybersecurity & Data Resilience"
+    ],
+    "href": "/contact/sales-project-enquiries"
   },
   {
-    q: 'Do you support technology distribution and partnerships?',
-    a: 'Yes. Our Technology Distribution vertical helps global technology companies enter and grow in new markets, with channel enablement, technical pre-sales and lifecycle support. We also partner with platforms and specialist firms on joint go-to-market programmes.',
+    "title": "Connected operations",
+    "body": "Connect assets, build the twin and turn operational data into decisions on the plant floor.",
+    "verticals": [
+      "Advanced Engineering & Technologies",
+      "Data Engineering & Intelligence",
+      "AI Transformation"
+    ],
+    "href": "/contact/sales-project-enquiries"
+  }
+]
+
+export const contactRoutes = [
+  {
+    "id": "general-enquiries",
+    "label": "General enquiries",
+    "email": "hello@constellion.com",
+    "description": "For general questions about Constellion, our capabilities or working with us. We route your note to the right practice and reply within two business days.",
+    "subject": "General enquiry",
+    "intent": "General"
   },
   {
-    q: 'How do you approach security and compliance?',
-    a: 'Security is designed in, not added later. We apply identity-first architecture, secure engineering practices and continuous assurance, with controls designed against recognised frameworks such as ISO 27001 and SOC 2. Data residency and regulatory requirements are addressed per engagement.',
+    "id": "sales-project-enquiries",
+    "label": "Sales & project enquiries",
+    "email": "newbusiness@constellion.com",
+    "description": "For new programmes, transformation partnerships and project conversations. Share the outcome you are pursuing and we will arrange a discovery call.",
+    "subject": "Project enquiry",
+    "intent": "New business"
   },
   {
-    q: 'Can you work alongside our existing technology teams?',
-    a: 'Absolutely. We work as an embedded extension of your teams, in co-delivery models that transfer knowledge as we build. Our goal is to leave your organisation more capable than we found it.',
+    "id": "partnerships",
+    "label": "Partnerships",
+    "email": "partnerships@constellion.com",
+    "description": "For technology vendors, system integrators and specialist firms interested in building a joint proposition or expanding into new markets.",
+    "subject": "Partnership enquiry",
+    "intent": "Partnership"
+  }
+]
+
+export const heroSlides = [
+  {
+    "kicker": "Enterprise digital transformation",
+    "title": ["Engineering", "the Future"],
+    "body": "We help enterprises transform, innovate and thrive through intelligent, scalable and secure technology — bringing software, AI, cloud, data and advanced engineering together to turn ambition into advantage.",
+    "primary": { "label": "Explore what we do", "href": "/what-we-do" },
+    "secondary": { "label": "Talk to our team", "href": "/contact" },
+    "tab": "Engineering the future"
   },
+  {
+    "kicker": "AI transformation",
+    "title": ["Intelligence,", "engineered"],
+    "body": "Move beyond pilots. We build the strategy, platforms and governance that take AI from a promising experiment to an operating capability — measured in production, not in presentations.",
+    "primary": { "label": "AI transformation", "href": "/what-we-do/ai-transformation" },
+    "secondary": { "label": "See the outcomes", "href": "/case-studies" },
+    "tab": "Intelligence, engineered"
+  },
+  {
+    "kicker": "Advanced engineering & technologies",
+    "title": ["Built for", "what's next"],
+    "body": "Embedded systems, connected products, digital twins and industrial intelligence — where software meets the physical world, engineered for uptime, safety and measurable operational impact.",
+    "primary": {
+      "label": "Advanced engineering",
+      "href": "/what-we-do/advanced-engineering-technologies"
+    },
+    "secondary": { "label": "How we work", "href": "/why-choose-us" },
+    "tab": "Built for what's next"
+  }
 ]
