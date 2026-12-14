@@ -1,8 +1,114 @@
-﻿import { ArrowRight, ArrowUpRight } from 'lucide-react'
+﻿import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Plane,
+  Scale,
+  ShoppingBag,
+  Truck,
+  Zap,
+} from 'lucide-react'
 import Constellation from '../Constellation'
 import { industries } from '../../data/site'
+import { requestEnquiry } from '../../lib/enquiry'
+
+const industryIcons = [
+  Factory,
+  Landmark,
+  HeartPulse,
+  ShoppingBag,
+  Building2,
+  Truck,
+  Zap,
+  Plane,
+  GraduationCap,
+  Scale,
+]
 
 export default function Hero() {
+  const trackRef = useRef(null)
+  const dragRef = useRef({ active: false, startX: 0, startLeft: 0, moved: false, suppressUntil: 0 })
+  const [edges, setEdges] = useState({ start: false, end: false })
+
+  const syncEdges = () => {
+    const track = trackRef.current
+    if (!track) return
+    setEdges({
+      start: track.scrollLeft > 4,
+      end: track.scrollLeft + track.clientWidth < track.scrollWidth - 4,
+    })
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return undefined
+    syncEdges()
+    const observer = new ResizeObserver(syncEdges)
+    observer.observe(track)
+    window.addEventListener('resize', syncEdges)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', syncEdges)
+    }
+  }, [])
+
+  const scrollCards = (direction) => {
+    const track = trackRef.current
+    if (!track) return
+    const card = track.querySelector('li')
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 16
+    const step = card ? card.offsetWidth + gap : track.clientWidth
+    track.scrollBy({
+      left: direction * step * (track.clientWidth > 720 ? 2 : 1),
+      behavior: 'smooth',
+    })
+  }
+
+  const startDrag = (event) => {
+    if (event.pointerType !== 'mouse') return
+    const track = trackRef.current
+    if (!track) return
+    dragRef.current = {
+      active: true,
+      startX: event.clientX,
+      startLeft: track.scrollLeft,
+      moved: false,
+      suppressUntil: 0,
+    }
+    track.dataset.dragging = 'true'
+    track.setPointerCapture(event.pointerId)
+  }
+
+  const moveDrag = (event) => {
+    const track = trackRef.current
+    if (!track || !dragRef.current.active) return
+    const distance = event.clientX - dragRef.current.startX
+    if (Math.abs(distance) > 6) dragRef.current.moved = true
+    track.scrollLeft = dragRef.current.startLeft - distance
+  }
+
+  const endDrag = (event) => {
+    const track = trackRef.current
+    if (!track || !dragRef.current.active) return
+    if (dragRef.current.moved) dragRef.current.suppressUntil = Date.now() + 150
+    dragRef.current.active = false
+    dragRef.current.moved = false
+    delete track.dataset.dragging
+    if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId)
+  }
+
+  const guardClick = (event) => {
+    if (Date.now() >= dragRef.current.suppressUntil) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
   return (
     <section
       id="top"
@@ -77,32 +183,84 @@ export default function Hero() {
           </a>
         </div>
 
-        <ul className="mx-auto mt-16 grid w-full max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-          {industries.map((industry, index) => (
-            <li
-              key={industry.name}
-              className={`flex min-h-[168px] flex-col border p-4 ${
-                index === 1
-                  ? 'border-[#e9dfcc] bg-[#faf6ee]'
-                  : 'border-black/[0.08] bg-[#f7f7f9]'
-              }`}
+        <div className="mt-14 flex w-full items-center justify-end gap-4 md:mt-16">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollCards(-1)}
+              disabled={!edges.start}
+              aria-label="Scroll industries left"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-ink/60 transition-[border-color,color,opacity] duration-300 hover:border-black/25 hover:text-ink disabled:cursor-default disabled:opacity-30"
             >
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-muted">
-                  Industry
-                </p>
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <h3 className="mt-4 font-display text-[16px] font-medium leading-[1.2] tracking-[-0.01em] text-ink">
-                {industry.name}
-              </h3>
-              <p className="mt-2 text-[12px] leading-[1.55] text-muted">
-                {industry.focus}
-              </p>
-            </li>
-          ))}
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCards(1)}
+              disabled={!edges.end}
+              aria-label="Scroll industries right"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-ink/60 transition-[border-color,color,opacity] duration-300 hover:border-black/25 hover:text-ink disabled:cursor-default disabled:opacity-30"
+            >
+              <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+            </button>
+          </div>
+        </div>
+
+        <ul
+          ref={trackRef}
+          onScroll={syncEdges}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onDragStart={(event) => event.preventDefault()}
+          onClickCapture={guardClick}
+          className="no-scrollbar -mx-6 mt-4 flex w-auto cursor-grab select-none snap-x snap-mandatory scroll-pl-6 scroll-pr-6 gap-3 overflow-x-auto px-6 pb-1 pt-1 data-[dragging=true]:cursor-grabbing data-[dragging=true]:snap-none md:-mx-10 md:scroll-pl-10 md:scroll-pr-10 md:gap-4 md:px-10 xl:-mx-14 xl:scroll-pl-14 xl:scroll-pr-14 xl:px-14"
+        >
+          {industries.map((industry, index) => {
+            const Icon = industryIcons[index % industryIcons.length]
+
+            return (
+              <li
+                key={industry.name}
+                className="flex w-[236px] shrink-0 snap-start sm:w-[272px] lg:w-[292px]"
+              >
+                <a
+                  href="#contact"
+                  onClick={() => requestEnquiry(industry.name)}
+                  className="group relative flex h-[330px] w-full flex-col overflow-hidden rounded-[22px] bg-[#f1edf9] p-5 transition-[background-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:bg-[#ebe4f7] hover:shadow-[0_26px_60px_-40px_rgba(29,29,31,0.5)] sm:h-[348px] md:p-6"
+                >
+                  <div className="relative z-10 flex items-center justify-between gap-3">
+                    <p className="text-[9.5px] font-medium uppercase leading-none tracking-[0.16em] text-ink/45">
+                      Industry
+                    </p>
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-ink/35">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3 className="relative z-10 mt-3.5 min-h-[2.26em] font-display text-[21px] font-semibold leading-[1.13] tracking-[-0.025em] text-ink sm:text-[22.5px]">
+                    {industry.name}
+                  </h3>
+                  <p className="relative z-10 mt-2.5 line-clamp-3 max-w-[94%] text-[12px] leading-[1.55] text-ink/55">
+                    {industry.focus}
+                  </p>
+
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    className="pointer-events-none absolute -bottom-11 -left-8 h-44 w-44 text-[#d1c4eb] transition-transform duration-700 ease-out group-hover:-rotate-3 group-hover:scale-105"
+                  />
+
+                  <span className="relative z-10 mt-auto flex justify-end pt-6">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-[0_1px_3px_rgba(29,29,31,0.08)] transition-[background-color,color,transform] duration-300 group-hover:bg-ink group-hover:text-white">
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+                    </span>
+                  </span>
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
