@@ -14,9 +14,9 @@ export default function Logo({ className = '', wordmark = true, markClassName = 
       >
         <defs>
           <linearGradient id={gradId} x1="18" y1="18" x2="176" y2="142" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#1d1d1f" />
-            <stop offset="0.55" stopColor="#5b21b6" />
-            <stop offset="1" stopColor="#7c3aed" />
+            <stop stopColor="#73737c" />
+            <stop offset="0.55" stopColor="#1c1c1f" />
+            <stop offset="1" stopColor="#0b0b0c" />
           </linearGradient>
         </defs>
 
@@ -28,8 +28,8 @@ export default function Logo({ className = '', wordmark = true, markClassName = 
       </svg>
 
       {wordmark && (
-        <span className="font-display text-[14px] font-semibold tracking-[0.2em] text-ink">
-          CONSTELLION
+        <span className="font-display text-[14px] font-extrabold uppercase tracking-[0.22em] text-ink">
+          Constellion
         </span>
       )}
     </span>
