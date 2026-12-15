@@ -20,9 +20,10 @@ export default function InsightArticle() {
 
   const category = findInsightCategory(article.category)
   const tone = getTone(category?.tone ?? article.tone)
-  const related = insights
-    .filter((item) => item.id !== article.id)
-    .slice(0, 3)
+  const related = [
+    ...insights.filter((item) => item.id !== article.id && item.category === article.category),
+    ...insights.filter((item) => item.id !== article.id && item.category !== article.category),
+  ].slice(0, 3)
 
   return (
     <>
@@ -53,6 +54,9 @@ export default function InsightArticle() {
         lede={article.excerpt}
         breadcrumbs={[
           { label: 'Insights', href: '/insights' },
+          ...(category
+            ? [{ label: category.name, href: `/insights/${category.id}` }]
+            : []),
           { label: article.title },
         ]}
         aside={
@@ -91,9 +95,17 @@ export default function InsightArticle() {
                   ))}
                 </ul>
               </div>
+              {category ? (
+                <Link
+                  to={`/insights/${category.id}`}
+                  className="mt-5 inline-flex items-center gap-2 text-[12.5px] font-medium text-ink/60 transition-colors hover:text-ink"
+                >
+                  More in {category.name}
+                </Link>
+              ) : null}
               <Link
                 to="/contact"
-                className="mt-5 inline-flex items-center gap-2 text-[12.5px] font-medium text-ink/60 transition-colors hover:text-ink"
+                className="mt-3 inline-flex items-center gap-2 text-[12.5px] font-medium text-ink/60 transition-colors hover:text-ink"
               >
                 Discuss this with our team
               </Link>

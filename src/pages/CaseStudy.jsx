@@ -2,14 +2,16 @@ import { Link, useParams } from 'react-router-dom'
 import { Quote } from 'lucide-react'
 import CaseStudyCard from '../components/CaseStudyCard'
 import CTA from '../components/CTA'
+import { InsightCard } from '../components/InsightCards'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Seo from '../components/Seo'
 import NotFound from './NotFound'
-import { findCaseStudy, findVertical } from '../lib/content'
+import { findCaseStudy, findInsightCategory, findVertical } from '../lib/content'
 import { getTone } from '../lib/tones'
 import { caseStudies } from '../data/caseStudies'
+import { insights } from '../data/insights'
 
 export default function CaseStudy() {
   const { id } = useParams()
@@ -18,8 +20,16 @@ export default function CaseStudy() {
   if (!study) return <NotFound />
 
   const tone = getTone(study.tone)
-  const related = caseStudies.filter((item) => item.id !== study.id).slice(0, 2)
+  const related = [
+    ...caseStudies.filter(
+      (item) => item.id !== study.id && item.verticals.some((id) => study.verticals.includes(id)),
+    ),
+    ...caseStudies.filter(
+      (item) => item.id !== study.id && !item.verticals.some((id) => study.verticals.includes(id)),
+    ),
+  ].slice(0, 2)
   const verticals = study.verticals.map(findVertical).filter(Boolean)
+  const relatedInsights = insights.slice(0, 3)
 
   return (
     <>
@@ -194,6 +204,24 @@ export default function CaseStudy() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="shell py-20 md:py-24">
+        <SectionHead
+          eyebrow="Related insights"
+          title="Perspectives behind the work."
+          action={{ label: 'All insights', href: '/insights' }}
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedInsights.map((article, index) => (
+            <Reveal key={article.id} delay={(index % 3) * 60}>
+              <InsightCard
+                article={article}
+                category={findInsightCategory(article.category)}
+              />
+            </Reveal>
+          ))}
         </div>
       </section>
 

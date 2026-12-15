@@ -40,8 +40,8 @@ export default function NotFound() {
             </Link>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-ink/50">
-            <Link to="/about" className="transition-colors hover:text-ink">
-              About us
+            <Link to="/who-we-are" className="transition-colors hover:text-ink">
+              Who we are
             </Link>
             <Link to="/case-studies" className="transition-colors hover:text-ink">
               Case studies

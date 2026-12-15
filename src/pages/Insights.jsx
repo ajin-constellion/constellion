@@ -1,10 +1,10 @@
-import { useSearchParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 import CTA from '../components/CTA'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Seo from '../components/Seo'
-import TopicBar from '../components/TopicBar'
+import NotFound from './NotFound'
 import {
   FeaturedInsightCard,
   InsightCard,
@@ -13,9 +13,12 @@ import { findInsightCategory } from '../lib/content'
 import { insights, insightCategories } from '../data/insights'
 
 export default function Insights() {
+  const { category: routeCategory } = useParams()
   const [params] = useSearchParams()
-  const active = params.get('category') || 'all'
+  const active = routeCategory || params.get('category') || 'all'
   const activeCategory = findInsightCategory(active)
+
+  if (active !== 'all' && !activeCategory) return <NotFound />
 
   const filtered =
     active === 'all' ? insights : insights.filter((article) => article.category === active)
@@ -25,9 +28,12 @@ export default function Insights() {
   return (
     <>
       <Seo
-        title="Insights — Constellion"
-        description="Perspectives on technology, industry and engineering from the Constellion teams doing the work — AI, digital transformation, data, cloud, security and advanced engineering."
-        path="/insights"
+        title={activeCategory ? `${activeCategory.name} — Insights | Constellion` : 'Insights — Constellion'}
+        description={
+          activeCategory?.description ??
+          'Perspectives on technology, industry and engineering from the Constellion teams doing the work — AI, digital transformation, data, cloud, security and advanced engineering.'
+        }
+        path={activeCategory ? `/insights/${activeCategory.id}` : '/insights'}
       />
 
       <PageHero
@@ -40,7 +46,11 @@ export default function Insights() {
           </>
         }
         lede="Research, points of view and practical guidance from our engineering and industry teams — written for the people making technology decisions, not to fill a content calendar."
-        breadcrumbs={[{ label: 'Insights' }]}
+        breadcrumbs={
+          activeCategory
+            ? [{ label: 'Insights', href: '/insights' }, { label: activeCategory.name }]
+            : [{ label: 'Insights' }]
+        }
         aside={
           <div className="rounded-none border border-black/10 bg-night p-6">
             <p className="eyebrow text-ink/35">The insights hub</p>
@@ -69,18 +79,6 @@ export default function Insights() {
             </p>
           </div>
         }
-      />
-
-      <TopicBar
-        items={[
-          { id: 'all', label: 'All insights', href: '/insights', active: active === 'all' },
-          ...insightCategories.map((category) => ({
-            id: category.id,
-            label: category.name,
-            href: `/insights?category=${category.id}`,
-            active: active === category.id,
-          })),
-        ]}
       />
 
       <section className="shell py-20 md:py-24">

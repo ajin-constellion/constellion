@@ -6,7 +6,6 @@ import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Seo from '../components/Seo'
-import TopicBar from '../components/TopicBar'
 import { crossProgrammes } from '../data/site'
 import { verticals } from '../data/verticals'
 
@@ -58,18 +57,6 @@ export default function WhatWeDo() {
             </Link>
           </div>
         }
-      />
-
-      <TopicBar
-        label="Our practices"
-        items={[
-          ...verticals.slice(0, 6).map((vertical) => ({
-            id: vertical.id,
-            label: vertical.name,
-            href: `/what-we-do/${vertical.id}`,
-          })),
-          { id: 'all', label: 'All nine', href: '/what-we-do', active: true },
-        ]}
       />
 
       <section className="shell py-20 md:py-28">

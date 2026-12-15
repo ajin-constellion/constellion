@@ -1,14 +1,19 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import CaseStudyCard from '../components/CaseStudyCard'
 import CTA from '../components/CTA'
 import Icon from '../components/Icon'
+import { InsightCard } from '../components/InsightCards'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Seo from '../components/Seo'
 import NotFound from './NotFound'
-import { findVertical } from '../lib/content'
+import { findInsightCategory, findVertical } from '../lib/content'
 import { verticals } from '../data/verticals'
+import { verticalChallenges } from '../data/company'
+import { caseStudies } from '../data/caseStudies'
+import { insights } from '../data/insights'
 
 export default function Vertical() {
   const { id } = useParams()
@@ -17,6 +22,10 @@ export default function Vertical() {
   if (!vertical) return <NotFound />
 
   const related = verticals.filter((item) => item.id !== vertical.id).slice(0, 3)
+  const matchedStudies = caseStudies.filter((study) => study.verticals.includes(vertical.id))
+  const relatedStudies = (matchedStudies.length ? matchedStudies : caseStudies).slice(0, 2)
+  const relatedInsights = insights.slice(0, 3)
+  const challenges = verticalChallenges[vertical.id] ?? []
 
   return (
     <>
@@ -92,6 +101,22 @@ export default function Vertical() {
                 </p>
               ))}
             </Reveal>
+
+            {challenges.length ? (
+              <Reveal delay={80} className="mt-10">
+                <p className="eyebrow text-dusk">Business challenges</p>
+                <ul className="mt-5 grid gap-3 border-t border-black/10 pt-5 sm:grid-cols-3">
+                  {challenges.map((challenge, index) => (
+                    <li key={challenge} className="rounded-none border border-black/10 bg-paper p-5">
+                      <span className="font-mono text-[10px] tracking-[0.14em] text-ink/30">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <p className="mt-3 text-[12.5px] leading-relaxed text-ink/65">{challenge}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : null}
           </div>
         </div>
       </section>
@@ -212,6 +237,41 @@ export default function Vertical() {
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-ink/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
               </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-black/10 bg-[#f7f7f8] py-20 md:py-24">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Related case studies"
+            title="See this practice in action."
+            action={{ label: 'All case studies', href: '/case-studies' }}
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {relatedStudies.map((study, index) => (
+              <Reveal key={study.id} delay={index * 60}>
+                <CaseStudyCard study={study} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="shell py-20 md:py-24">
+        <SectionHead
+          eyebrow="Related insights"
+          title="Perspectives from the practice."
+          action={{ label: 'All insights', href: '/insights' }}
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedInsights.map((article, index) => (
+            <Reveal key={article.id} delay={(index % 3) * 60}>
+              <InsightCard
+                article={article}
+                category={findInsightCategory(article.category)}
+              />
             </Reveal>
           ))}
         </div>

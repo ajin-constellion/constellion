@@ -1,11 +1,12 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import ContactForm from '../components/ContactForm'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Seo from '../components/Seo'
-import { contactRoutes, offices, site } from '../data/site'
+import NotFound from './NotFound'
+import { companyFacts, contactRoutes, offices, site } from '../data/site'
 
 const nextSteps = [
   'A response from our team within one business day.',
@@ -16,6 +17,8 @@ const nextSteps = [
 export default function Contact() {
   const { id } = useParams()
   const route = contactRoutes.find((item) => item.id === id)
+
+  if (id && !route) return <NotFound />
 
   return (
     <>
@@ -90,9 +93,20 @@ export default function Contact() {
               ))}
             </div>
 
+            <p className="mt-6 text-[11.5px] leading-relaxed text-ink/45">
+              We use the details you share only to respond to your enquiry, as described in our{' '}
+              <Link
+                to="/privacy-policy"
+                className="text-ink/65 underline decoration-black/20 underline-offset-2 hover:text-ink"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </p>
+
             <Reveal delay={100} className="mt-8 grid gap-6 sm:grid-cols-2">
               <div>
-                <p className="eyebrow text-ink/35">Write or call</p>
+                <p className="eyebrow text-ink/35">Write to us</p>
                 <div className="mt-3 space-y-2 text-[12.5px] text-ink/60">
                   <a
                     href={`mailto:${site.email}`}
@@ -101,22 +115,28 @@ export default function Contact() {
                     <Mail className="h-3.5 w-3.5 text-ink/35" strokeWidth={1.6} />
                     {site.email}
                   </a>
-                  <a
-                    href={`tel:${site.phone.replace(/\s/g, '')}`}
-                    className="flex items-center gap-2 transition-colors hover:text-ink"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-ink/35" strokeWidth={1.6} />
-                    {site.phone}
-                  </a>
+                  {site.phone ? (
+                    <a
+                      href={`tel:${site.phone.replace(/\s/g, '')}`}
+                      className="flex items-center gap-2 transition-colors hover:text-ink"
+                    >
+                      {site.phone}
+                    </a>
+                  ) : null}
                 </div>
               </div>
               <div>
-                <p className="eyebrow text-ink/35">Offices</p>
+                <p className="eyebrow text-ink/35">Registered office</p>
                 <div className="mt-3 space-y-1.5 text-[12.5px] text-ink/60">
                   {offices.map((office) => (
-                    <p key={office.city} className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-ink/35" strokeWidth={1.6} />
-                      {office.city}
+                    <p key={office.city} className="flex items-start gap-2">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink/35" strokeWidth={1.6} />
+                      <span>
+                        {office.city}
+                        <span className="block text-[11px] leading-snug text-ink/40">
+                          {office.address}
+                        </span>
+                      </span>
                     </p>
                   ))}
                 </div>
@@ -131,16 +151,32 @@ export default function Contact() {
       </section>
 
       <section className="border-t border-black/10 bg-[#f7f7f8] py-16 md:py-20">
-        <div className="shell grid gap-8 md:grid-cols-3">
-          {offices.map((office) => (
-            <Reveal key={office.city}>
-              <p className="eyebrow text-ink/35">{office.city}</p>
-              <p className="mt-3 text-[13px] font-medium text-ink">{office.role}</p>
-              <p className="mt-1.5 max-w-xs text-[11.5px] leading-relaxed text-ink/45">
-                {office.address}
-              </p>
-            </Reveal>
-          ))}
+        <div className="shell">
+          <SectionHead
+            eyebrow="Registered office"
+            title="Company & registration details."
+          />
+          <Reveal className="mt-8 grid gap-px overflow-hidden border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+            {companyFacts.map((fact) => (
+              <div
+                key={fact.label}
+                className={`bg-paper px-5 py-5 ${
+                  fact.label === 'Registered address'
+                    ? 'sm:col-span-2 lg:col-span-4'
+                    : fact.label === 'Directors'
+                      ? 'sm:col-span-2'
+                      : ''
+                }`}
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/40">
+                  {fact.label}
+                </p>
+                <p className="mt-2 text-[13px] font-medium leading-relaxed text-ink/75">
+                  {fact.value}
+                </p>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
     </>
