@@ -161,11 +161,9 @@ export default function Contact() {
               <div
                 key={fact.label}
                 className={`bg-paper px-5 py-5 ${
-                  fact.label === 'Registered address'
-                    ? 'sm:col-span-2 lg:col-span-4'
-                    : fact.label === 'Directors'
-                      ? 'sm:col-span-2'
-                      : ''
+                  fact.label === 'Registered address' || fact.label === 'Directors'
+                    ? 'sm:col-span-2'
+                    : ''
                 }`}
               >
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/40">

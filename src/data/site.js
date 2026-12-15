@@ -15,8 +15,6 @@ export const site = {
   "status": "Active",
   "incorporationDate": "September 9, 2026",
   "registeredAddress": "Sr. No. 52, Office No. 301, Baner Business Bay Pune, Baner Gaon, Pune, Haveli, Maharashtra 411045",
-  "authorizedCapital": "₹1 lakh",
-  "paidUpCapital": "₹1 lakh",
   "directors": [
     "Hima Rajan",
     "Vishnu Vazheparambil Ravinathan"
@@ -29,8 +27,6 @@ export const companyFacts = [
   { label: "CIN", value: site.cin },
   { label: "Status", value: site.status },
   { label: "Incorporation date", value: site.incorporationDate },
-  { label: "Authorised capital", value: site.authorizedCapital },
-  { label: "Paid-up capital", value: site.paidUpCapital },
   { label: "Directors", value: site.directors.join(" · ") },
   { label: "Registered address", value: site.registeredAddress }
 ]
