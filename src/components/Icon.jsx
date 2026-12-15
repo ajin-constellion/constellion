@@ -54,6 +54,7 @@ const icons = {
   energy: Zap,
   travel: Plane,
   education: GraduationCap,
+  graduationCap: GraduationCap,
   government: Scale,
   network: Network,
   compass: Compass,

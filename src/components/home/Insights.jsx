@@ -2,7 +2,6 @@ import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Reveal from '../Reveal'
 import SectionHead from '../SectionHead'
-import TopicBar from '../TopicBar'
 import { FeaturedInsightCard, InsightCard } from '../InsightCards'
 import { insights, insightCategories } from '../../data/insights'
 
@@ -15,14 +14,6 @@ export default function Insights() {
 
   return (
     <section id="insights" className="border-y border-black/10 bg-void">
-      <TopicBar
-        items={insightCategories.map((category) => ({
-          id: category.id,
-          label: category.name,
-          href: `/insights?category=${category.id}`,
-        }))}
-      />
-
       <div className="shell py-20 md:py-24">
         <SectionHead
           eyebrow="Insights"

@@ -1,6 +1,6 @@
 export const site = {
   "name": "Constellion",
-  "legalName": "Constellion Technologies Private Limited",
+  "legalName": "Constellion Technologies Pvt. Ltd.",
   "tagline": "Engineering the Future.",
   "url": "https://www.constellion.com",
   "email": "hello@constellion.com",
@@ -8,28 +8,44 @@ export const site = {
   "careersEmail": "careers@constellion.com",
   "internshipsEmail": "internships@constellion.com",
   "partnershipsEmail": "partnerships@constellion.com",
+  "distributionEmail": "distribution@constellion.com",
   "linkedin": "https://www.linkedin.com/company/constellion-technologies",
   "x": "https://x.com/constellion",
-  "phone": "+91 80 4718 2200"
+  "cin": "U62011PN2026PTC260114",
+  "status": "Active",
+  "incorporationDate": "September 9, 2026",
+  "registeredAddress": "Sr. No. 52, Office No. 301, Baner Business Bay Pune, Baner Gaon, Pune, Haveli, Maharashtra 411045",
+  "authorizedCapital": "₹1 lakh",
+  "paidUpCapital": "₹1 lakh",
+  "directors": [
+    "Hima Rajan",
+    "Vishnu Vazheparambil Ravinathan"
+  ],
+  "phone": ""
 }
+
+export const companyFacts = [
+  { label: "Legal name", value: site.legalName },
+  { label: "CIN", value: site.cin },
+  { label: "Status", value: site.status },
+  { label: "Incorporation date", value: site.incorporationDate },
+  { label: "Authorised capital", value: site.authorizedCapital },
+  { label: "Paid-up capital", value: site.paidUpCapital },
+  { label: "Directors", value: site.directors.join(" · ") },
+  { label: "Registered address", value: site.registeredAddress }
+]
 
 export const navItems = [
   {
-    "label": "About us",
-    "href": "/about"
+    "label": "Who we are",
+    "href": "/who-we-are",
+    "menu": "who"
   },
   {
     "label": "What we do",
     "href": "/what-we-do",
+    "menu": "what",
     "mega": true
-  },
-  {
-    "label": "Why choose us",
-    "href": "/why-choose-us"
-  },
-  {
-    "label": "Sectors",
-    "href": "/sectors-we-serve"
   },
   {
     "label": "Case studies",
@@ -37,7 +53,103 @@ export const navItems = [
   },
   {
     "label": "Insights",
-    "href": "/insights"
+    "href": "/insights",
+    "menu": "insights"
+  },
+  {
+    "label": "Careers",
+    "href": "/careers",
+    "menu": "careers"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact"
+  }
+]
+
+export const whoLinks = [
+  {
+    "label": "Who we are",
+    "href": "/who-we-are",
+    "note": "Company overview, vision, approach, leadership and partners."
+  },
+  {
+    "label": "Company overview",
+    "href": "/who-we-are/company-overview",
+    "note": "Who Constellion is, what we do, whom we serve and how we create value."
+  },
+  {
+    "label": "Vision & mission",
+    "href": "/who-we-are/vision-mission",
+    "note": "Our long-term ambition, purpose and mission."
+  },
+  {
+    "label": "Our approach",
+    "href": "/who-we-are/our-approach",
+    "note": "How we discover, architect, build and scale."
+  },
+  {
+    "label": "Leadership",
+    "href": "/who-we-are/leadership",
+    "note": "Board of directors, governance and company leadership."
+  },
+  {
+    "label": "Partners & alliances",
+    "href": "/who-we-are/partners",
+    "note": "Technology alliances, implementation partnerships and distribution relationships."
+  },
+  {
+    "label": "Why choose us",
+    "href": "/why-choose-us",
+    "note": "The commitments that shape how we work."
+  },
+  {
+    "label": "Sectors we serve",
+    "href": "/sectors-we-serve",
+    "note": "Ten regulated, industrial and customer-facing sectors."
+  }
+]
+
+export const legalLinks = [
+  {
+    "label": "Privacy Policy",
+    "href": "/privacy-policy"
+  },
+  {
+    "label": "Terms of Use",
+    "href": "/terms-of-use"
+  },
+  {
+    "label": "Cookie Policy",
+    "href": "/cookie-policy"
+  }
+]
+
+export const careerLinks = [
+  {
+    "label": "Careers overview",
+    "href": "/careers",
+    "note": "Opportunities, teams, internships and life at Constellion."
+  },
+  {
+    "label": "Life at Constellion",
+    "href": "/careers/life-at-constellion",
+    "note": "Our culture, values, benefits and people."
+  },
+  {
+    "label": "Open positions",
+    "href": "/careers/open-positions",
+    "note": "Current vacancies across our practices from our Pune office."
+  },
+  {
+    "label": "Internship opportunities",
+    "href": "/careers/internships",
+    "note": "Paid six-month internships for students and graduates."
+  },
+  {
+    "label": "Learning & development",
+    "href": "/careers/learning-development",
+    "note": "Mentoring, certifications and protected learning time."
   }
 ]
 
@@ -53,14 +165,14 @@ export const stats = [
     "note": "Regulated and industrial"
   },
   {
-    "value": "03",
-    "label": "Delivery hubs",
-    "note": "India and Southeast Asia"
+    "value": "02",
+    "label": "Directors",
+    "note": "Board oversight"
   },
   {
     "value": "01",
-    "label": "Accountable team",
-    "note": "From strategy to operations"
+    "label": "Registered office",
+    "note": "Pune, Maharashtra"
   }
 ]
 
@@ -144,7 +256,7 @@ export const principles = [
   {
     "icon": "globe",
     "title": "One standard, everywhere",
-    "body": "Whether a team sits in Bengaluru, Mumbai or Singapore, clients get the same architecture standards, assurance practice and delivery expectations."
+    "body": "Whether we are working from our Pune office or alongside a client on site, they get the same architecture standards, assurance practice and delivery expectations."
   }
 ]
 
@@ -181,27 +293,17 @@ export const reasons = [
   },
   {
     "icon": "globe",
-    "title": "Local presence, global standards",
-    "body": "Delivery hubs in India and Southeast Asia, working to the architecture, assurance and operating standards our enterprise clients expect across regions.",
-    "proof": "Follow-the-sun collaboration"
+    "title": "Rooted in Pune, global standards",
+    "body": "Based in Pune, Maharashtra, we work to the architecture, assurance and operating standards our enterprise clients expect across regions.",
+    "proof": "One standard, every engagement"
   }
 ]
 
 export const offices = [
   {
-    "city": "Bengaluru",
-    "role": "Headquarters & Advanced Engineering Lab",
-    "address": "Level 9, Constellation House, Outer Ring Road, Bengaluru 560103, India"
-  },
-  {
-    "city": "Mumbai",
-    "role": "Client & Partnerships Office",
-    "address": "Unit 4, Peninsula Business Park, Lower Parel, Mumbai 400013, India"
-  },
-  {
-    "city": "Singapore",
-    "role": "APAC Delivery Hub",
-    "address": "12 Marina Boulevard, Tower 3, Singapore 018982"
+    "city": "Pune",
+    "role": "Registered Office",
+    "address": site.registeredAddress
   }
 ]
 
@@ -216,16 +318,24 @@ export const about = {
   ],
   "facts": [
     {
-      "label": "Founded",
-      "value": "2018"
+      "label": "Incorporated",
+      "value": "9 September 2026"
     },
     {
-      "label": "Headquarters",
-      "value": "Bengaluru, India"
+      "label": "CIN",
+      "value": "U62011PN2026PTC260114"
     },
     {
-      "label": "Delivery hubs",
-      "value": "Bengaluru · Mumbai · Singapore"
+      "label": "Status",
+      "value": "Active"
+    },
+    {
+      "label": "Registered office",
+      "value": "Pune, Maharashtra"
+    },
+    {
+      "label": "Directors",
+      "value": "Hima Rajan · Vishnu Vazheparambil Ravinathan"
     },
     {
       "label": "Verticals",
@@ -285,18 +395,34 @@ export const contactRoutes = [
     "intent": "New business"
   },
   {
+    "id": "technology-distribution-enquiries",
+    "label": "Technology distribution",
+    "email": "distribution@constellion.com",
+    "description": "For technology vendors looking to distribute, localise and scale enterprise software, industrial automation or connected products in India and Southeast Asia.",
+    "subject": "Technology distribution enquiry",
+    "intent": "Technology distribution"
+  },
+  {
     "id": "partnerships",
     "label": "Partnerships",
     "email": "partnerships@constellion.com",
     "description": "For technology vendors, system integrators and specialist firms interested in building a joint proposition or expanding into new markets.",
     "subject": "Partnership enquiry",
     "intent": "Partnership"
+  },
+  {
+    "id": "careers-enquiries",
+    "label": "Careers & internships",
+    "email": "careers@constellion.com",
+    "description": "For general career questions, speculative CV submissions and internship enquiries. For open roles, apply directly from the job page.",
+    "subject": "Careers enquiry",
+    "intent": "Careers"
   }
 ]
 
 export const heroSlides = [
   {
-    "kicker": "Enterprise digital transformation",
+    "kicker": "Enabling enterprise digital transformation",
     "title": ["Engineering", "the Future"],
     "body": "We help enterprises transform, innovate and thrive through intelligent, scalable and secure technology — bringing software, AI, cloud, data and advanced engineering together to turn ambition into advantage.",
     "primary": { "label": "Explore what we do", "href": "/what-we-do" },

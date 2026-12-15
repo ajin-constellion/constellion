@@ -404,10 +404,10 @@ export const insights = [
   {
     "id": "advanced-engineering-lab",
     "category": "news-updates",
-    "title": "Constellion opens its Advanced Engineering lab in Bengaluru",
+    "title": "Constellion opens its Advanced Engineering lab in Pune",
     "excerpt": "A new space for connected products, industrial AI and digital twin engineering — built with our clients, not just for them.",
-    "date": "2026-08-12",
-    "dateLabel": "12 Aug 2026",
+    "date": "2026-10-16",
+    "dateLabel": "16 Oct 2026",
     "readTime": "3 min read",
     "author": "Constellion Newsroom",
     "tone": "slate",
@@ -420,7 +420,7 @@ export const insights = [
       {
         "heading": "A place to build physical-digital systems",
         "paragraphs": [
-          "Constellion has opened an Advanced Engineering lab in Bengaluru, bringing together embedded engineers, controls specialists, data scientists and software engineers to work on connected products and industrial intelligence.",
+          "Constellion has opened an Advanced Engineering lab in Pune, bringing together embedded engineers, controls specialists, data scientists and software engineers to work on connected products and industrial intelligence.",
           "The lab includes a hardware bench for device and protocol testing, an edge inference rack and a modelling workspace for digital twin and simulation work."
         ]
       },

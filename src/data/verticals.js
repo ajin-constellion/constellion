@@ -765,7 +765,7 @@ export const verticals = [
       },
       {
         "q": "Which markets do you cover?",
-        "a": "India is our home market, with reach into the Middle East and Southeast Asia through partners and delivery hubs. Coverage is confirmed per product and segment."
+        "a": "India is our home market, with reach into the Middle East and Southeast Asia through partners. Coverage is confirmed per product and segment."
       },
       {
         "q": "Can you support complex enterprise deployments?",

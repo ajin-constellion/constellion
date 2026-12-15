@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Loader2, Send } from 'lucide-react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import FlowArt from './vector/FlowArt'
 import { site } from '../data/site'
 import { verticals } from '../data/verticals'
@@ -28,7 +28,9 @@ const initialValues = {
 const intentMap = {
   General: 'General enquiry',
   'New business': 'New business enquiry',
+  'Technology distribution': 'Technology distribution',
   Partnership: 'Partnership',
+  Careers: 'Careers',
 }
 
 function deriveInitialValues(params, defaultIntent) {
@@ -322,7 +324,14 @@ export default function ContactForm({ defaultIntent = '', className = '' }) {
                 />
                 <span>
                   I agree to Constellion contacting me about this enquiry. We will only use your
-                  details to respond.
+                  details to respond, as described in our{' '}
+                  <Link
+                    to="/privacy-policy"
+                    className="text-ink/75 underline decoration-black/25 underline-offset-2 hover:text-ink"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
                 </span>
               </label>
               <FieldError id="contact-consent-error" message={errors.consent} />

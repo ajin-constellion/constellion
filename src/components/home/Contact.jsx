@@ -1,4 +1,4 @@
-import { ChevronRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ChevronRight, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ContactForm from '../ContactForm'
 import Reveal from '../Reveal'
@@ -45,7 +45,7 @@ export default function Contact() {
 
           <Reveal delay={160} className="mt-8 grid gap-6 sm:grid-cols-2">
             <div>
-              <p className="eyebrow text-ink/35">Write or call</p>
+              <p className="eyebrow text-ink/35">Write to us</p>
               <div className="mt-4 space-y-2 text-[12.5px] text-ink/60">
                 <a
                   href={`mailto:${site.email}`}
@@ -54,22 +54,20 @@ export default function Contact() {
                   <Mail className="h-3.5 w-3.5 text-ink/35" strokeWidth={1.6} />
                   {site.email}
                 </a>
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, '')}`}
-                  className="flex items-center gap-2 transition-colors hover:text-ink"
-                >
-                  <Phone className="h-3.5 w-3.5 text-ink/35" strokeWidth={1.6} />
-                  {site.phone}
-                </a>
               </div>
             </div>
             <div>
-              <p className="eyebrow text-ink/35">Offices</p>
+              <p className="eyebrow text-ink/35">Registered office</p>
               <div className="mt-4 space-y-1.5 text-[12.5px] text-ink/60">
                 {offices.map((office) => (
-                  <p key={office.city} className="flex items-center gap-2">
-                    <MapPin className="h-3.5 w-3.5 text-ink/35" strokeWidth={1.6} />
-                    {office.city}
+                  <p key={office.city} className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink/35" strokeWidth={1.6} />
+                    <span>
+                      {office.city}
+                      <span className="block text-[11px] leading-snug text-ink/40">
+                        {office.address}
+                      </span>
+                    </span>
                   </p>
                 ))}
               </div>

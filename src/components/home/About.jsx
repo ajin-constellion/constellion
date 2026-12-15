@@ -30,7 +30,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={160}>
             <Link
-              to="/about"
+              to="/who-we-are"
               className="group mt-8 inline-flex items-center gap-3 text-[13px] font-bold text-ink transition-colors hover:text-signal"
             >
               More about us
@@ -79,7 +79,7 @@ export default function About() {
               </span>
             ))}
             <Link
-              to="/about#principles"
+              to="/who-we-are#principles"
               className="ml-auto inline-flex items-center gap-1.5 text-ink/60 transition-colors hover:text-ink"
             >
               Our principles

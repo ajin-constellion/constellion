@@ -6,6 +6,8 @@ import WhyChooseUs from '../components/home/WhyChooseUs'
 import Sectors from '../components/home/Sectors'
 import CaseStudies from '../components/home/CaseStudies'
 import Insights from '../components/home/Insights'
+import Partners from '../components/home/Partners'
+import Careers from '../components/home/Careers'
 import Contact from '../components/home/Contact'
 
 export default function Home() {
@@ -24,6 +26,8 @@ export default function Home() {
       <Sectors />
       <CaseStudies />
       <Insights />
+      <Partners />
+      <Careers />
       <Contact />
     </>
   )

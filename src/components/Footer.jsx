@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, ChevronRight, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
-import { site } from '../data/site'
+import { legalLinks, site } from '../data/site'
 import { verticals } from '../data/verticals'
 
 function LinkedInIcon({ className = '' }) {
@@ -22,12 +22,29 @@ function XIcon({ className = '' }) {
 }
 
 const companyLinks = [
-  { label: 'About us', href: '/about' },
+  { label: 'Who we are', href: '/who-we-are' },
+  { label: 'Company overview', href: '/who-we-are/company-overview' },
+  { label: 'Leadership', href: '/who-we-are/leadership' },
+  { label: 'Partners & alliances', href: '/who-we-are/partners' },
   { label: 'Why choose us', href: '/why-choose-us' },
-  { label: 'Sectors we serve', href: '/sectors-we-serve' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Life at Constellion', href: '/careers/life-at-constellion' },
+]
+
+const resourceLinks = [
   { label: 'Case studies', href: '/case-studies' },
   { label: 'Insights', href: '/insights' },
-  { label: 'Contact us', href: '/contact' },
+  { label: 'Research & reports', href: '/insights/research-reports' },
+  { label: 'News & updates', href: '/insights/news-updates' },
+  { label: 'Sectors we serve', href: '/sectors-we-serve' },
+]
+
+const contactLinks = [
+  { label: 'General enquiries', href: '/contact/general-enquiries' },
+  { label: 'Sales & project enquiries', href: '/contact/sales-project-enquiries' },
+  { label: 'Technology distribution', href: '/contact/technology-distribution-enquiries' },
+  { label: 'Partnerships', href: '/contact/partnerships' },
+  { label: 'Careers & internships', href: '/contact/careers-enquiries' },
 ]
 
 export default function Footer() {
@@ -50,7 +67,7 @@ export default function Footer() {
     <footer className="border-t border-black/10 bg-[#f5f5f7]">
       <div className="shell pb-8 pt-16 md:pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Link to="/" aria-label="Constellion — home" className="inline-flex">
               <Logo markClassName="h-8 w-9" />
             </Link>
@@ -132,20 +149,20 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-9">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/45">
                 Company
               </p>
               <ul className="mt-5 space-y-3">
                 {companyLinks.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href}>
                     <Link
                       to={link.href}
-                      className="group inline-flex items-center gap-1 text-[13px] text-ink/65 transition-colors hover:text-ink"
+                      className="group inline-flex items-start gap-1 text-[12.5px] leading-snug text-ink/65 transition-colors hover:text-ink"
                     >
                       {link.label}
-                      <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-70" />
+                      <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-70" />
                     </Link>
                   </li>
                 ))}
@@ -157,12 +174,13 @@ export default function Footer() {
                 What we do
               </p>
               <ul className="mt-5 space-y-3">
-                {verticals.slice(0, 6).map((vertical) => (
+                {verticals.map((vertical) => (
                   <li key={vertical.id}>
                     <Link
                       to={`/what-we-do/${vertical.id}`}
-                      className="text-[13px] text-ink/65 transition-colors hover:text-ink"
+                      className="inline-flex items-start gap-2 text-[12.5px] leading-snug text-ink/65 transition-colors hover:text-ink"
                     >
+                      <span className="mt-px font-mono text-[9px] text-ink/35">{vertical.number}</span>
                       {vertical.name}
                     </Link>
                   </li>
@@ -170,7 +188,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/what-we-do"
-                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-signal transition-colors hover:text-ink"
+                    className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-signal transition-colors hover:text-ink"
                   >
                     All nine verticals
                     <ChevronRight className="h-3 w-3" />
@@ -179,53 +197,80 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 sm:col-span-1">
+            <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/45">
-                Connect
+                Resources
               </p>
-              <ul className="mt-5 space-y-3 text-[13px]">
-                <li>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="text-ink/65 transition-colors hover:text-ink"
-                  >
-                    {site.email}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${site.salesEmail}`}
-                    className="text-ink/65 transition-colors hover:text-ink"
-                  >
-                    {site.salesEmail}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${site.partnershipsEmail}`}
-                    className="text-ink/65 transition-colors hover:text-ink"
-                  >
-                    {site.partnershipsEmail}
-                  </a>
-                </li>
-                <li>
+              <ul className="mt-5 space-y-3">
+                {resourceLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="text-[12.5px] leading-snug text-ink/65 transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/45">
+                Legal
+              </p>
+              <ul className="mt-5 space-y-3">
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="text-[12.5px] leading-snug text-ink/65 transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/45">
+                Contact
+              </p>
+              <ul className="mt-5 space-y-3">
+                {contactLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="text-[12.5px] leading-snug text-ink/65 transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7 space-y-2 text-[12.5px]">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="block text-ink/65 transition-colors hover:text-ink"
+                >
+                  {site.email}
+                </a>
+                {site.phone ? (
                   <a
                     href={`tel:${site.phone.replace(/\s/g, '')}`}
-                    className="text-ink/65 transition-colors hover:text-ink"
+                    className="block text-ink/65 transition-colors hover:text-ink"
                   >
                     {site.phone}
                   </a>
-                </li>
-                <li className="pt-2">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-1.5 font-semibold text-ink transition-colors hover:text-signal"
-                  >
-                    Start a conversation
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
-                </li>
-              </ul>
+                ) : null}
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 pt-1 font-semibold text-ink transition-colors hover:text-signal"
+                >
+                  Start a conversation
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -244,18 +289,29 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-black/10 pt-6 text-[11.5px] text-ink/45 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+        <div className="mt-10 border-t border-black/10 pt-6 text-[11.5px] text-ink/45">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <p>
+              © {new Date().getFullYear()} {site.legalName} All rights reserved.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {legalLinks.map((link) => (
+                <Link key={link.href} to={link.href} className="transition-colors hover:text-ink">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+            >
+              Back to top
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <p className="mt-4 max-w-3xl leading-relaxed text-ink/40">
+            CIN: {site.cin} · Status: {site.status} · Registered office: {site.registeredAddress}
           </p>
-          <p className="hidden md:block">Nine verticals. One accountable partner.</p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
-          >
-            Back to top
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
         </div>
       </div>
     </footer>
