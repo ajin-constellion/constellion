@@ -320,7 +320,7 @@ export default function ContactForm({ defaultIntent = '', className = '' }) {
                   onChange={updateField('consent')}
                   aria-invalid={Boolean(errors.consent)}
                   aria-describedby={errors.consent ? 'contact-consent-error' : undefined}
-                  className="mt-0.5 h-4 w-4 shrink-0 border-black/20 bg-white accent-[#0b0b0c]"
+                  className="mt-0.5 h-4 w-4 shrink-0 border-black/20 bg-white accent-[#1468ca]"
                 />
                 <span>
                   I agree to Constellion contacting me about this enquiry. We will only use your

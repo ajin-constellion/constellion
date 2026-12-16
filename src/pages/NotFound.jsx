@@ -18,7 +18,7 @@ export default function NotFound() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(109,40,217,0.06),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(20,104,202,0.07),transparent_60%)]"
         />
         <div className="shell relative py-32">
           <p className="eyebrow text-dusk">404</p>

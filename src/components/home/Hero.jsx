@@ -9,7 +9,7 @@ import { verticals } from '../../data/verticals'
 const SLIDE_MS = 7500
 
 /* Per-slide accent — aurora, artwork and headline tint follow the slider. */
-const slideAccents = ['#0b0b0c', '#0891b2', '#d97706']
+const slideAccents = ['#1468ca', '#0891b2', '#d97706']
 
 export default function Hero() {
   const [index, setIndex] = useState(0)
@@ -321,8 +321,7 @@ export default function Hero() {
                   <span
                     className="h-1 w-1 rotate-45 transition-colors duration-1000"
                     style={{
-                      backgroundColor:
-                        accent === '#0b0b0c' ? 'rgba(255,255,255,0.55)' : accent,
+                      backgroundColor: accent,
                     }}
                   />
                 </span>

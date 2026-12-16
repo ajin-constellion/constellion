@@ -97,7 +97,7 @@ export default function Constellation({ className = '' }) {
           const dist = Math.sqrt(distSq)
           const alpha = (1 - dist / 138) * 0.1 * Math.min(a.star.depth, b.star.depth)
           if (alpha <= 0.004) continue
-          ctx.strokeStyle = `rgba(109, 40, 217, ${alpha.toFixed(4)})`
+          ctx.strokeStyle = `rgba(20, 104, 202, ${alpha.toFixed(4)})`
           ctx.lineWidth = 0.6
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
@@ -111,7 +111,7 @@ export default function Constellation({ className = '' }) {
         const twinkle =
           star.alpha + Math.sin((time || 0) * star.speed + star.phase) * 0.16
         const alpha = Math.max(0.06, Math.min(0.55, twinkle))
-        const hue = star.depth > 0.82 ? '109, 40, 217' : '29, 29, 31'
+        const hue = star.depth > 0.82 ? '20, 104, 202' : '29, 29, 31'
 
         if (star.glow) {
           const halo = ctx.createRadialGradient(x, y, 0, x, y, 14)

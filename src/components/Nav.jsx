@@ -186,7 +186,7 @@ export default function Nav() {
               if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
           >
-            <Logo markClassName="h-7 w-8" />
+            <Logo className="h-12 xl:h-[52px]" />
           </Link>
 
           <nav
@@ -422,7 +422,7 @@ export default function Nav() {
               }}
               aria-label="Constellion — home"
             >
-              <Logo markClassName="h-7 w-8" />
+              <Logo className="h-11" />
             </Link>
             <button
               type="button"

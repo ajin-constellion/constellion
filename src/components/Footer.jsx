@@ -106,8 +106,8 @@ export default function Footer() {
 
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <Link to="/" aria-label="Constellion â€” home" className="inline-flex">
-              <Logo markClassName="h-8 w-9" />
+            <Link to="/" aria-label="Constellion — home" className="inline-flex">
+              <Logo className="h-16" />
             </Link>
             <p className="mt-6 max-w-xs text-[13.5px] leading-relaxed text-ink/55">
               Constellion Technologies is an enterprise technology and advanced engineering
@@ -125,7 +125,7 @@ export default function Footer() {
               >
                 AI transformation
               </Link>
-              , software, cloud, data, cybersecurity and advanced engineering solutions â€”
+              , software, cloud, data, cybersecurity and advanced engineering solutions —
               engineered for what comes next.
             </p>
 
@@ -336,9 +336,9 @@ export default function Footer() {
             <p className="mt-4 max-w-xl text-[12.5px] leading-relaxed text-ink/55">
               Constellion Technologies Pvt. Ltd. partners with enterprises across India and
               Southeast Asia to plan, build and run intelligent, scalable and secure technology.
-              Our nine verticals â€” digital transformation, AI transformation, software and product
+              Our nine verticals — digital transformation, AI transformation, software and product
               engineering, bespoke AI solutions, cybersecurity, cloud and platform engineering,
-              data engineering, advanced engineering and technology distribution â€” work as one
+              data engineering, advanced engineering and technology distribution — work as one
               accountable team.
             </p>
             <p className="mt-3 max-w-xl text-[12.5px] leading-relaxed text-ink/55">
@@ -373,7 +373,7 @@ export default function Footer() {
             </h2>
             <p className="mt-4 max-w-2xl text-[12.5px] leading-relaxed text-ink/55">
               We work with regulated, industrial and customer-facing organisations where uptime,
-              security and adoption matter â€” from manufacturing and financial services to
+              security and adoption matter — from manufacturing and financial services to
               healthcare, retail, logistics, energy and public services.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
@@ -415,7 +415,7 @@ export default function Footer() {
         <div className="mt-10 border-t border-black/10 pt-6 text-[11.5px] text-ink/45">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <p>
-              Â© {new Date().getFullYear()} {site.legalName} All rights reserved.
+              © {new Date().getFullYear()} {site.legalName} All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {legalLinks.map((link) => (
@@ -433,7 +433,7 @@ export default function Footer() {
             </a>
           </div>
           <p className="mt-4 max-w-3xl leading-relaxed text-ink/40">
-            CIN: {site.cin} Â· Status: {site.status} Â· Registered office: {site.registeredAddress}
+            CIN: {site.cin} · Status: {site.status} · Registered office: {site.registeredAddress}
           </p>
         </div>
       </div>
