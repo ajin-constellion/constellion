@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { ArrowUpRight, ChevronRight, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronRight, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { legalLinks, site } from '../data/site'
 import { verticals } from '../data/verticals'
+import { industries } from '../data/industries'
+import { slugify } from '../lib/content'
 
 function LinkedInIcon({ className = '' }) {
   return (
@@ -66,14 +68,65 @@ export default function Footer() {
   return (
     <footer className="border-t border-black/10 bg-[#f5f5f7]">
       <div className="shell pb-8 pt-16 md:pt-20">
+        <div className="mb-14 flex flex-col gap-7 border border-black/10 bg-white p-6 md:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-dusk">Let&apos;s build what&apos;s next</p>
+            <h2
+              className="mt-4 font-display font-extrabold uppercase leading-[0.98] tracking-[-0.02em] text-ink"
+              style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.4rem)' }}
+            >
+              Planning a digital or AI transformation?
+            </h2>
+            <p className="mt-3 text-[13px] leading-relaxed text-ink/55 md:text-[13.5px]">
+              Talk to our enterprise technology team in Pune about digital transformation, AI,
+              cloud, data, software engineering or cybersecurity. We reply within two business
+              days.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col xl:flex-row">
+            <Link to="/contact/sales-project-enquiries" className="btn btn-primary group">
+              Book a discovery call
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                strokeWidth={2}
+              />
+            </Link>
+            <Link
+              to="/what-we-do"
+              className="group inline-flex items-center justify-center gap-3 rounded-xl border border-black/20 px-6 py-3.5 text-[13.5px] font-semibold text-ink/70 transition-colors hover:border-black/40 hover:text-ink"
+            >
+              Explore our services
+              <ChevronRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                strokeWidth={2}
+              />
+            </Link>
+          </div>
+        </div>
+
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <Link to="/" aria-label="Constellion — home" className="inline-flex">
+            <Link to="/" aria-label="Constellion â€” home" className="inline-flex">
               <Logo markClassName="h-8 w-9" />
             </Link>
             <p className="mt-6 max-w-xs text-[13.5px] leading-relaxed text-ink/55">
-              Enterprise technology and advanced engineering. Intelligent, scalable and secure
-              solutions — engineered for what comes next.
+              Constellion Technologies is an enterprise technology and advanced engineering
+              company in Pune, India. We deliver{' '}
+              <Link
+                to="/what-we-do/digital-transformation"
+                className="text-ink/75 underline decoration-black/20 underline-offset-2 transition-colors hover:text-ink hover:decoration-signal"
+              >
+                digital transformation
+              </Link>
+              ,{' '}
+              <Link
+                to="/what-we-do/ai-transformation"
+                className="text-ink/75 underline decoration-black/20 underline-offset-2 transition-colors hover:text-ink hover:decoration-signal"
+              >
+                AI transformation
+              </Link>
+              , software, cloud, data, cybersecurity and advanced engineering solutions â€”
+              engineered for what comes next.
             </p>
 
             <div className="mt-8">
@@ -275,6 +328,76 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="mt-16 grid gap-10 border-t border-black/10 pt-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-[19px] font-extrabold uppercase leading-[1.1] tracking-[-0.01em] text-ink md:text-[22px]">
+              Enterprise technology &amp; advanced engineering company in Pune, India
+            </h2>
+            <p className="mt-4 max-w-xl text-[12.5px] leading-relaxed text-ink/55">
+              Constellion Technologies Pvt. Ltd. partners with enterprises across India and
+              Southeast Asia to plan, build and run intelligent, scalable and secure technology.
+              Our nine verticals â€” digital transformation, AI transformation, software and product
+              engineering, bespoke AI solutions, cybersecurity, cloud and platform engineering,
+              data engineering, advanced engineering and technology distribution â€” work as one
+              accountable team.
+            </p>
+            <p className="mt-3 max-w-xl text-[12.5px] leading-relaxed text-ink/55">
+              Explore our{' '}
+              <Link
+                to="/case-studies"
+                className="font-medium text-ink/75 underline decoration-black/20 underline-offset-2 transition-colors hover:text-ink hover:decoration-signal"
+              >
+                enterprise technology case studies
+              </Link>
+              ,{' '}
+              <Link
+                to="/insights"
+                className="font-medium text-ink/75 underline decoration-black/20 underline-offset-2 transition-colors hover:text-ink hover:decoration-signal"
+              >
+                technology insights and research
+              </Link>{' '}
+              or{' '}
+              <Link
+                to="/careers"
+                className="font-medium text-ink/75 underline decoration-black/20 underline-offset-2 transition-colors hover:text-ink hover:decoration-signal"
+              >
+                careers at Constellion
+              </Link>
+              .
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[19px] font-extrabold uppercase leading-[1.1] tracking-[-0.01em] text-ink md:text-[22px]">
+              Industries we serve
+            </h2>
+            <p className="mt-4 max-w-2xl text-[12.5px] leading-relaxed text-ink/55">
+              We work with regulated, industrial and customer-facing organisations where uptime,
+              security and adoption matter â€” from manufacturing and financial services to
+              healthcare, retail, logistics, energy and public services.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {industries.map((industry) => (
+                <li key={industry.name}>
+                  <Link
+                    to={`/sectors-we-serve#${slugify(industry.name)}`}
+                    className="inline-flex border border-black/10 bg-white px-3 py-1.5 text-[11.5px] text-ink/60 transition-colors hover:border-black/30 hover:text-ink"
+                  >
+                    {industry.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/sectors-we-serve"
+              className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-signal transition-colors hover:text-ink"
+            >
+              Explore all sectors we serve
+              <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
         <div className="mt-16 border-t border-black/10 pt-8">
           <div className="flex items-center gap-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-ink/50">
@@ -292,7 +415,7 @@ export default function Footer() {
         <div className="mt-10 border-t border-black/10 pt-6 text-[11.5px] text-ink/45">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <p>
-              © {new Date().getFullYear()} {site.legalName} All rights reserved.
+              Â© {new Date().getFullYear()} {site.legalName} All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {legalLinks.map((link) => (
@@ -310,7 +433,7 @@ export default function Footer() {
             </a>
           </div>
           <p className="mt-4 max-w-3xl leading-relaxed text-ink/40">
-            CIN: {site.cin} · Status: {site.status} · Registered office: {site.registeredAddress}
+            CIN: {site.cin} Â· Status: {site.status} Â· Registered office: {site.registeredAddress}
           </p>
         </div>
       </div>

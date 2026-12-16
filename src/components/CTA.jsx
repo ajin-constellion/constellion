@@ -1,17 +1,34 @@
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { useId } from 'react'
+import { ArrowRight, ChevronRight, Clock, MapPin, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Constellation from './Constellation'
 
+const defaultLinks = [
+  { label: 'Digital transformation consulting', href: '/what-we-do/digital-transformation' },
+  { label: 'AI transformation services', href: '/what-we-do/ai-transformation' },
+  { label: 'Cloud & platform engineering', href: '/what-we-do/cloud-platform-engineering' },
+  { label: 'Cybersecurity & data resilience', href: '/what-we-do/cybersecurity-data-resilience' },
+]
+
+const trustSignals = [
+  { icon: Clock, label: 'Reply within 2 business days' },
+  { icon: MapPin, label: 'Pune, India · Serving clients across India & Southeast Asia' },
+  { icon: ShieldCheck, label: 'NDA available on request' },
+]
+
 export default function CTA({
   eyebrow = 'Start a conversation',
-  title = 'Bring us the problem that matters most.',
-  body = 'Tell us what you are trying to change. We will help you find a sensible first move — and a team who can deliver it.',
-  primary = { label: 'Talk to our team', href: '/contact' },
-  secondary = { label: 'Explore what we do', href: '/what-we-do' },
+  title = 'Ready to turn enterprise ambition into advantage?',
+  body = 'Tell us the outcome you need to reach. Our Pune-based enterprise technology team will help you find a sensible first move across digital transformation, AI, cloud, data, software engineering or cybersecurity.',
+  primary = { label: 'Book a discovery call', href: '/contact/sales-project-enquiries' },
+  secondary = { label: 'Explore our technology services', href: '/what-we-do' },
+  links = defaultLinks,
   className = '',
 }) {
+  const headingId = useId()
+
   return (
-    <section className={`shell ${className}`}>
+    <section aria-labelledby={headingId} className={`shell ${className}`}>
       <div className="relative isolate overflow-hidden border border-black/10 bg-[#f5f5f7] px-6 py-16 md:px-14 md:py-20">
         <Constellation className="opacity-20" />
         <div
@@ -26,6 +43,7 @@ export default function CTA({
         <div className="relative z-10 max-w-3xl">
           <p className="eyebrow text-dusk">{eyebrow}</p>
           <h2
+            id={headingId}
             className="mt-6 text-balance font-display font-extrabold uppercase leading-[0.94] tracking-[-0.025em] text-ink"
             style={{ fontSize: 'clamp(2rem, 4.6vw, 3.8rem)' }}
           >
@@ -55,6 +73,39 @@ export default function CTA({
               </Link>
             ) : null}
           </div>
+
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[12px] text-ink/50">
+            {trustSignals.map(({ icon: IconComponent, label }) => (
+              <li key={label} className="inline-flex items-center gap-2">
+                <IconComponent className="h-3.5 w-3.5 shrink-0 text-ink/40" strokeWidth={1.6} />
+                {label}
+              </li>
+            ))}
+          </ul>
+
+          {links && links.length > 0 ? (
+            <nav
+              aria-label="Related services and resources"
+              className="mt-8 border-t border-black/10 pt-5"
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40">
+                Explore related
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="inline-flex items-center gap-1 text-[12.5px] font-medium text-ink/65 underline decoration-black/15 underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
+                    >
+                      {link.label}
+                      <ChevronRight className="h-3 w-3 shrink-0" strokeWidth={2} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
         </div>
       </div>
     </section>
