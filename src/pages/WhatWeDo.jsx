@@ -71,7 +71,7 @@ export default function WhatWeDo() {
             <Reveal key={vertical.id} delay={(index % 3) * 60}>
               <Link
                 to={`/what-we-do/${vertical.id}`}
-                className="group flex h-full flex-col rounded-none border border-black/10 bg-paper p-6 transition-[background-color,border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-black/15 hover:bg-night hover:shadow-[0_28px_60px_-44px_rgba(29,29,31,0.5)]"
+                className="group flex h-full flex-col rounded-[18px] border border-black/[0.08] bg-paper p-6 shadow-[0_12px_36px_-32px_rgba(15,84,173,0.35)] transition-[background-color,border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-signal/20 hover:bg-night hover:shadow-[0_28px_60px_-44px_rgba(29,29,31,0.5)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-mono text-[10.5px] tracking-[0.14em] text-ink/35">

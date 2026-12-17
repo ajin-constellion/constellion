@@ -50,7 +50,7 @@ export default function Careers() {
               <Reveal key={link.href} delay={(index % 2) * 60}>
                 <Link
                   to={link.href}
-                  className="group flex h-full flex-col rounded-none border border-black/10 bg-paper p-6 transition-[border-color,transform,box-shadow] duration-400 hover:-translate-y-1 hover:border-black/20 hover:shadow-[0_26px_60px_-46px_rgba(29,29,31,0.45)]"
+                  className="surface-card group flex h-full flex-col bg-paper p-7"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <span className="font-mono text-[10px] tracking-[0.14em] text-ink/30">
@@ -61,7 +61,7 @@ export default function Careers() {
                       strokeWidth={1.7}
                     />
                   </div>
-                  <h3 className="mt-6 font-display text-[18px] font-bold uppercase leading-[1.1] tracking-[-0.01em] text-ink">
+                  <h3 className="mt-6 font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
                     {link.label}
                   </h3>
                   <p className="mt-2 text-[12.5px] leading-relaxed text-haze">{link.note}</p>
@@ -70,7 +70,7 @@ export default function Careers() {
             ))}
           </div>
 
-          <Reveal delay={140} className="mt-4 rounded-none border border-black/10 bg-night p-6">
+          <Reveal delay={140} className="surface-panel mt-4 p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40">
                 Featured openings
@@ -101,7 +101,7 @@ export default function Careers() {
                       <span>{role.experience}</span>
                     </p>
                   </div>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-black/10 bg-paper text-ink/50 transition-[background-color,color] duration-300 group-hover:bg-signal group-hover:text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-paper text-ink/50 transition-[background-color,color] duration-300 group-hover:bg-signal group-hover:text-white">
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
                   </span>
                 </Link>

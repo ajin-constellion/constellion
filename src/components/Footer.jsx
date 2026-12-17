@@ -66,9 +66,9 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-t border-black/10 bg-[#f5f5f7]">
+    <footer className="site-footer relative border-t border-black/[0.06] bg-[#f5f7fa]">
       <div className="shell pb-8 pt-16 md:pt-20">
-        <div className="mb-14 flex flex-col gap-7 border border-black/10 bg-white p-6 md:p-9 lg:flex-row lg:items-center lg:justify-between">
+        <div className="surface-panel footer-invitation mb-14 flex flex-col gap-7 p-7 md:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow text-dusk">Let&apos;s build what&apos;s next</p>
             <h2

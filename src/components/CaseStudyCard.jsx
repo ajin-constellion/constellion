@@ -12,9 +12,9 @@ export default function CaseStudyCard({ study, className = '' }) {
   return (
     <Link
       to={`/case-studies/${study.id}`}
-      className={`group flex h-full flex-col overflow-hidden border border-black/10 bg-paper transition-[transform,border-color,background-color] duration-500 hover:-translate-y-1 hover:border-black/25 hover:bg-[#f7f7f8] ${className}`}
+      className={`surface-card group flex h-full flex-col overflow-hidden bg-paper ${className}`}
     >
-      <div className={`relative overflow-hidden px-6 py-7 ${tone.soft}`}>
+      <div className={`card-art card-art--dark relative overflow-hidden px-7 py-9 ${tone.soft}`}>
         <BauhausArt
           variant={variant}
           className="pointer-events-none absolute inset-y-0 right-0 w-[70%] text-white/35 [mask-image:linear-gradient(90deg,transparent,black_42%)]"
@@ -36,18 +36,18 @@ export default function CaseStudyCard({ study, className = '' }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-[20px] font-bold uppercase leading-[1.16] tracking-[-0.015em] text-ink">
+      <div className="flex flex-1 flex-col p-7">
+        <h3 className="font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">
           {study.title}
         </h3>
-        <p className="mt-3 line-clamp-3 text-[12.5px] leading-relaxed text-ink/55">
+        <p className="mt-4 line-clamp-3 text-[13.5px] leading-relaxed text-haze">
           {study.summary}
         </p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
           {study.tags.map((tag) => (
             <span
               key={tag}
-              className="border border-black/15 px-2.5 py-1 text-[10px] text-ink/55"
+              className="rounded-full border border-black/[0.06] bg-[#f4f7fb] px-3 py-1.5 text-[10.5px] text-ink/65"
             >
               {tag}
             </span>

@@ -122,11 +122,11 @@ export default function ContactForm({ defaultIntent = '', className = '' }) {
 
   return (
     <div
-      className={`relative overflow-hidden rounded-none border border-black/10 bg-[#f7f7f8] p-6 shadow-[0_40px_110px_-80px_rgba(29,29,31,0.5)] md:p-9 ${className}`}
+      className={`surface-panel enquiry-panel relative overflow-hidden p-6 md:p-10 ${className}`}
     >
       <FlowArt
         preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full text-ink/[0.08]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full text-signal/[0.04]"
       />
 
       {status === 'success' ? (

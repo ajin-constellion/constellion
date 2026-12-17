@@ -11,16 +11,15 @@ export default function Sectors() {
   return (
     <section
       id="sectors"
-      className="relative isolate overflow-hidden border-y border-black/10 bg-[#f7f7f8] py-24 text-ink md:py-32"
+      className="section-wash relative isolate overflow-hidden py-24 text-ink md:py-32"
     >
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-signal" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 h-[520px] w-[520px] bg-[radial-gradient(circle,rgba(11,11,12,0.1),transparent_68%)]"
+        className="section-glow pointer-events-none absolute -left-32 top-0 h-[520px] w-[520px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden text-ink/[0.07]"
+        className="pointer-events-none absolute inset-0 overflow-hidden text-signal/[0.035]"
       >
         <TopoArt
           seed={2}
@@ -48,33 +47,33 @@ export default function Sectors() {
           action={{ label: 'Discuss your sector', href: '/contact' }}
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-px border border-black/10 bg-black/10 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
           {industries.map((industry, index) => (
             <Link
               key={industry.name}
               to={`/sectors-we-serve#${slugify(industry.name)}`}
-              className="group relative isolate flex min-h-[200px] flex-col bg-white p-5 transition-colors duration-400 hover:bg-signal"
+              className="surface-card sector-card group relative isolate flex min-h-[240px] flex-col overflow-hidden bg-white p-5 hover:bg-[#10233c]"
             >
               <TopoArt
                 seed={index + 1}
                 rings={5}
-                className="pointer-events-none absolute -right-10 -top-10 -z-10 h-44 w-44 text-ink/[0.09] transition-colors duration-500 group-hover:text-white/[0.14]"
+                className="pointer-events-none absolute -right-10 -top-10 -z-10 h-44 w-44 text-signal/[0.06] transition-colors duration-500 group-hover:text-white/[0.1]"
               />
               <div className="flex items-start justify-between gap-3">
                 <Icon
                   name={industry.icon}
                   strokeWidth={1.2}
-                  className="h-6 w-6 text-ink/45 transition-colors duration-400 group-hover:text-white"
+                  className="h-6 w-6 text-signal/80 transition-colors duration-400 group-hover:text-white"
                 />
                 <ChevronRight className="h-3.5 w-3.5 -translate-x-1 text-ink/0 transition-all duration-300 group-hover:translate-x-0 group-hover:text-white/80" />
               </div>
-              <h3 className="mt-7 font-display text-[15.5px] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-ink transition-colors group-hover:text-white">
+              <h3 className="mt-7 font-display text-[17px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-white">
                 {industry.name}
               </h3>
-              <p className="mt-2.5 text-[11.5px] leading-[1.55] text-ink/50 transition-colors group-hover:text-white/90">
+              <p className="mt-2.5 text-[12.5px] leading-[1.6] text-haze transition-colors group-hover:text-white/85">
                 {industry.focus}
               </p>
-              <div className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-5 text-[9.5px] uppercase tracking-[0.1em] text-ink/30 transition-colors group-hover:text-white/75">
+              <div className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-5 text-[9px] uppercase tracking-[0.08em] text-ink/55 transition-colors group-hover:text-white/65">
                 {industry.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
@@ -83,15 +82,24 @@ export default function Sectors() {
           ))}
         </div>
 
-        <Reveal className="mt-8 flex flex-col gap-3 text-[12px] text-ink/50 md:flex-row md:items-center md:justify-between">
-          <p>Not listed? Our verticals apply across most complex enterprise environments.</p>
+        <Reveal className="mt-10 flex flex-col gap-6 border-t border-black/10 pt-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-lg">
+            <h3 className="text-xl font-semibold text-ink">What does progress look like in your industry?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-haze">Share your operational challenges, constraints and goals so we can discuss an approach that fits.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
+          <Link to="/contact/sales-project-enquiries" className="btn btn-primary whitespace-normal text-center">
+            Discuss your industry
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
           <Link
             to="/case-studies"
-            className="inline-flex items-center gap-1.5 font-semibold text-ink/70 transition-colors hover:text-ink"
+            className="btn btn-ghost whitespace-normal text-center"
           >
-            See the work in context
+            See relevant work
             <ChevronRight className="h-3.5 w-3.5" />
           </Link>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -169,9 +169,9 @@ export default function Nav() {
     <>
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        className={`glass-nav fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
           scrolled || openMenu
-            ? 'border-b border-black/10 bg-white/85 backdrop-blur-xl'
+            ? 'border-b border-white/70 bg-white/75 shadow-[0_12px_36px_-30px_rgba(15,84,173,0.4)] backdrop-blur-2xl'
             : 'border-b border-transparent bg-transparent'
         }`}
         onMouseLeave={() => setOpenMenu(null)}
@@ -251,7 +251,7 @@ export default function Nav() {
             <Link
               to="/contact"
               onClick={closeAll}
-              className="group ml-2 hidden items-center gap-2 rounded-xl bg-signal px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-eclipse md:inline-flex"
+              className="glass-nav-cta group ml-2 hidden items-center gap-2 rounded-xl bg-signal px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-eclipse md:inline-flex"
             >
               Talk to our team
               <ArrowUpRight
@@ -275,7 +275,7 @@ export default function Nav() {
         {openMenu && (
           <div
             id={`nav-menu-${openMenu}`}
-            className="absolute inset-x-0 top-full hidden border-t border-black/10 bg-[#f7f7f8] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.18)] lg:block"
+            className="glass-menu absolute inset-x-0 top-full hidden border-t border-black/10 bg-[#f7f7f8] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.18)] lg:block"
           >
             {openMenu === 'what' ? (
               <MegaShell

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Constellation from '../Constellation'
-import HeroArt from '../HeroArt'
 import { heroSlides } from '../../data/site'
 import { verticals } from '../../data/verticals'
 
@@ -119,7 +118,7 @@ export default function Hero() {
       role="region"
       aria-roledescription="carousel"
       aria-label="Constellion introduction"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void"
+      className="premium-home-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void"
       onFocus={() => setPaused(true)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
@@ -132,17 +131,6 @@ export default function Hero() {
         <div className="aurora-blob aurora-violet absolute left-1/2 top-[-22%] h-[720px] w-[1100px] -translate-x-1/2" />
         <div className="aurora-blob aurora-cyan absolute bottom-[-30%] left-[-12%] h-[560px] w-[560px]" />
         <div className="aurora-blob aurora-amber absolute right-[-8%] top-[28%] h-[420px] w-[420px]" />
-      </div>
-
-      {/* Custom vector artwork — oversized CT monogram waterline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      >
-        <HeroArt
-          accent={accent}
-          className="hero-art-drift w-[min(1250px,98vw)] opacity-70 [mask-image:radial-gradient(ellipse_at_50%_44%,black_0%,black_48%,rgba(0,0,0,0.5)_70%,transparent_90%)]"
-        />
       </div>
 
       {/* Fade the field under the navigation */}
@@ -187,7 +175,7 @@ export default function Hero() {
                     {leadWords}
                   </span>
                 ) : null}
-                <span className="hero-word inline-block" style={{ '--hero-delay': '300ms' }}>
+                <span className="hero-word premium-accent inline-block" style={{ '--hero-delay': '300ms' }}>
                   {accentWord}
                 </span>
                 <span

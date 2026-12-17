@@ -31,12 +31,10 @@ export default function About() {
           <Reveal delay={160}>
             <Link
               to="/who-we-are"
-              className="group mt-8 inline-flex items-center gap-3 text-[13px] font-bold text-ink transition-colors hover:text-signal"
+              className="btn btn-ghost mt-8"
             >
-              More about us
-              <span className="inline-flex h-8 w-8 items-center justify-center bg-signal text-white transition-colors group-hover:bg-eclipse">
-                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
-              </span>
+              Get to know our team
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Reveal>
         </div>
@@ -53,11 +51,11 @@ export default function About() {
 
           <Reveal
             delay={140}
-            className="mt-10 grid grid-cols-2 gap-px border border-black/10 bg-black/10 sm:grid-cols-4"
+            className="surface-panel mt-10 grid grid-cols-2 overflow-hidden sm:grid-cols-4"
           >
             {stats.map((stat) => (
-              <div key={stat.label} className="bg-paper px-4 py-6 md:px-5">
-                <p className="font-display text-[34px] font-extrabold leading-none tracking-[-0.04em] text-ink">
+              <div key={stat.label} className="stat-cell px-4 py-7 md:px-5">
+                <p className="font-display text-[38px] font-semibold leading-none tracking-[-0.05em] text-signal">
                   {stat.value}
                 </p>
                 <p className="mt-3 text-[11.5px] font-semibold uppercase leading-snug tracking-[0.06em] text-ink/75">

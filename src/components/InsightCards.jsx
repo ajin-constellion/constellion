@@ -12,7 +12,7 @@ export function FeaturedInsightCard({ article, category, className = '' }) {
   return (
     <Link
       to={`/insights/article/${article.id}`}
-      className={`group relative isolate flex h-full min-h-[380px] flex-col overflow-hidden border border-transparent p-7 transition-[transform,filter] duration-500 hover:-translate-y-1 hover:brightness-110 md:p-9 ${tone.soft} ${className}`}
+      className={`surface-card card-art card-art--dark group relative isolate flex h-full min-h-[380px] flex-col overflow-hidden p-7 md:p-10 ${tone.soft} ${className}`}
     >
       <HalftoneArt
         seed={seedOf(article.id)}
@@ -32,7 +32,7 @@ export function FeaturedInsightCard({ article, category, className = '' }) {
         </div>
 
         <h3
-          className="mt-8 max-w-xl font-display font-extrabold uppercase leading-[0.98] tracking-[-0.02em] text-white"
+          className="mt-8 max-w-xl font-display font-semibold leading-[1.08] tracking-[-0.035em] text-white"
           style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.6rem)' }}
         >
           {article.title}
@@ -43,7 +43,7 @@ export function FeaturedInsightCard({ article, category, className = '' }) {
           <span className="text-[11.5px] text-white/65">
             {article.author} · {article.readTime}
           </span>
-          <span className="flex h-10 w-10 items-center justify-center bg-white text-black transition-[background-color,color,transform] duration-300 group-hover:bg-black group-hover:text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-[background-color,color,transform] duration-300 group-hover:bg-white group-hover:text-black">
             <ChevronRight className="h-4 w-4" strokeWidth={2.4} />
           </span>
         </div>
@@ -58,11 +58,11 @@ export function InsightCard({ article, category, className = '' }) {
   return (
     <Link
       to={`/insights/article/${article.id}`}
-      className={`group relative isolate flex h-full flex-col justify-between overflow-hidden border border-black/10 bg-paper p-6 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-black/25 hover:bg-[#f7f7f8] ${className}`}
+      className={`surface-card group relative isolate flex h-full flex-col justify-between overflow-hidden bg-paper p-7 ${className}`}
     >
       <HalftoneArt
         seed={seedOf(article.id) + 3}
-        className="pointer-events-none absolute -bottom-6 -right-6 -z-10 h-32 w-32 text-ink/[0.12] transition-colors duration-500 group-hover:text-ink/20"
+        className="pointer-events-none absolute -bottom-6 -right-6 -z-10 h-32 w-32 text-signal/[0.06] transition-colors duration-500 group-hover:text-signal/15"
       />
 
       <div>
@@ -73,10 +73,10 @@ export function InsightCard({ article, category, className = '' }) {
           </span>
           <span className="text-[10px] text-ink/35">{article.dateLabel}</span>
         </div>
-        <h3 className="mt-4 font-display text-[20px] font-bold uppercase leading-[1.16] tracking-[-0.015em] text-ink">
+        <h3 className="mt-4 font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">
           {article.title}
         </h3>
-        <p className="mt-3 line-clamp-2 text-[12.5px] leading-relaxed text-ink/55">
+        <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-haze">
           {article.excerpt}
         </p>
       </div>

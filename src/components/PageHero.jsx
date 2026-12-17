@@ -14,18 +14,18 @@ export default function PageHero({
   return (
     <section
       id="top"
-      className={`relative isolate overflow-hidden border-b border-black/10 bg-void ${className}`}
+      className={`premium-page-hero relative isolate overflow-hidden border-b border-black/10 bg-void ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_12%,rgba(11,11,12,0.08),transparent_55%)]"
+        className="pointer-events-none absolute -right-20 -top-36 h-[620px] w-[720px] rounded-full bg-[radial-gradient(circle,rgba(86,194,244,0.16),rgba(20,104,202,0.055)_44%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(11,11,12,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(11,11,12,0.08)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_72%)]"
       />
 
-      <div className="shell relative pb-14 pt-32 md:pb-16 md:pt-36">
+      <div className="shell relative z-10 pb-16 pt-36 md:pb-24 md:pt-44">
         <Reveal>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink/40">

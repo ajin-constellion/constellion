@@ -34,10 +34,10 @@ export default function CaseStudies() {
           Representative engagements. Client names withheld where confidentiality requires it.
         </p>
         <Link
-          to="/contact"
-          className="group inline-flex items-center gap-2 text-[13px] font-semibold text-ink transition-colors hover:text-signal"
+          to="/contact/sales-project-enquiries"
+          className="btn btn-primary shrink-0 whitespace-normal text-center"
         >
-          Have a challenge like these? Talk to us
+          Discuss a similar challenge
           <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </Reveal>

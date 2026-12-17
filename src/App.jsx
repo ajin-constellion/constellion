@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
+import BrandLoader from './components/BrandLoader'
 import ScrollManager from './components/ScrollManager'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -46,6 +47,7 @@ export default function App() {
 
   return (
     <>
+      <BrandLoader />
       <ScrollManager />
 
       <a

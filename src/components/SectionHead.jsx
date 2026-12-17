@@ -16,7 +16,7 @@ export default function SectionHead({
 
   return (
     <div
-      className={`flex flex-col gap-8 ${
+      className={`section-heading flex flex-col gap-8 ${
         centered ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'
       } ${className}`}
     >
@@ -26,7 +26,7 @@ export default function SectionHead({
         </Reveal>
         <Reveal delay={80}>
           <h2
-            className={`mt-6 text-balance font-display font-extrabold uppercase leading-[0.94] tracking-[-0.025em] ${
+            className={`mt-6 text-balance font-display font-bold uppercase leading-[1.02] tracking-[-0.035em] ${
               invert ? 'text-white' : 'text-ink'
             }`}
             style={{ fontSize: 'clamp(2rem, 4.6vw, 3.8rem)', ...titleStyle }}
@@ -39,7 +39,7 @@ export default function SectionHead({
             <p
               className={`mt-6 max-w-2xl text-pretty text-[14.5px] leading-relaxed md:text-[15.5px] ${
                 centered ? 'mx-auto' : ''
-              } ${invert ? 'text-white/60' : 'text-ink/55'}`}
+              } ${invert ? 'text-white/70' : 'text-haze'}`}
             >
               {lede}
             </p>

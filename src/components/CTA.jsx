@@ -29,11 +29,11 @@ export default function CTA({
 
   return (
     <section aria-labelledby={headingId} className={`shell ${className}`}>
-      <div className="relative isolate overflow-hidden border border-black/10 bg-[#f5f5f7] px-6 py-16 md:px-14 md:py-20">
+      <div className="premium-cta surface-panel relative isolate overflow-hidden px-6 py-16 md:px-14 md:py-20">
         <Constellation className="opacity-20" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] bg-[radial-gradient(circle,rgba(11,11,12,0.1),transparent_66%)]"
+          className="section-glow pointer-events-none absolute -right-24 -top-32 h-[520px] w-[520px]"
         />
         <div
           aria-hidden="true"

@@ -29,15 +29,17 @@ export default function WhyChooseUs() {
                 and delivery together, tell the truth about trade-offs and leave capability behind.
               </p>
             </Reveal>
-            <Reveal delay={160}>
+            <Reveal delay={160} className="mt-8 flex flex-col items-stretch gap-3 sm:items-start">
+              <Link to="/contact/sales-project-enquiries" className="btn btn-primary">
+                Talk to our team
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <Link
                 to="/why-choose-us"
-                className="group mt-8 inline-flex items-center gap-3 text-[13px] font-bold text-ink transition-colors hover:text-signal"
+                className="btn btn-ghost"
               >
                 How we work
-                <span className="inline-flex h-8 w-8 items-center justify-center bg-signal text-white transition-colors group-hover:bg-eclipse">
-                  <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
-                </span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Reveal>
 
@@ -53,21 +55,21 @@ export default function WhyChooseUs() {
               <Reveal
                 key={reason.title}
                 delay={(index % 2) * 60}
-                className="border-t border-black/10 py-7"
+                className="reason-item border-t border-black/[0.08] py-8"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center border border-black/15 bg-white text-ink">
+                  <span className="icon-tile flex h-12 w-12 items-center justify-center text-signal">
                     <IsoArt variant={index} className="h-9 w-9" />
                   </span>
                   <span className="font-mono text-[10px] tracking-[0.14em] text-ink/30">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-[19px] font-bold uppercase leading-[1.1] tracking-[-0.015em] text-ink">
+                <h3 className="mt-5 font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
                   {reason.title}
                 </h3>
-                <p className="mt-3 text-[12.5px] leading-relaxed text-ink/55">{reason.body}</p>
-                <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45">
+                <p className="mt-3 text-[13.5px] leading-relaxed text-haze">{reason.body}</p>
+                <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.12em] text-signal/80">
                   {reason.proof}
                 </p>
               </Reveal>
